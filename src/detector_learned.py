@@ -507,6 +507,28 @@ def _label(fs: str, model: str) -> str:
     return "primary" if model in h3["primary_models"].get(fs, []) else "other"
 
 
+def _fold_selected_detector() -> dict:
+    """(evaluation, fold) -> detector chosen by inner F1 on training stations."""
+    sel = pd.read_csv(path("processed") / "stage7_detector_selection.csv")
+    return sel.groupby(["evaluation", "fold"])["selected_detector"].first().to_dict()
+
+
+def _add_selected_sums(st: pd.DataFrame) -> pd.DataFrame:
+    """Add the "selected" detector variants. In each outer fold they are the
+    variants of the detector chosen in that fold, copied row for row."""
+    parts = []
+    for dn in DETECTORS:
+        for pre in ("M3_", "M3b_", "M0_kept_"):
+            x = st[(st.variant == f"{pre}{dn}") & (st.selected_detector == dn)]
+            parts.append(x.assign(variant=f"{pre}selected"))
+    return pd.concat([st] + parts, ignore_index=True)
+
+
+def _add_selected_counts(dc: pd.DataFrame) -> pd.DataFrame:
+    x = dc[dc.detector == dc.selected_detector].assign(detector="selected")
+    return pd.concat([dc, x], ignore_index=True)
+
+
 def aggregate_detectors() -> dict[str, pd.DataFrame]:
     """Recovery, detection and selection tables; H3 test; v2 Holm family."""
     from .stats import _counts as boot_counts, _pct, metrics_from_sums
@@ -515,6 +537,7 @@ def aggregate_detectors() -> dict[str, pd.DataFrame]:
              if (path("processed") / f"stage7_detector_station_sums_{f}.csv.gz").exists()]
     st = pd.concat([pd.read_csv(path("processed") / f"stage7_detector_station_sums_{f}.csv.gz")
                     for f in fsets], ignore_index=True)
+    st = _add_selected_sums(st)
     n_runs = load_config()["n_seeds"] * len(rfi.injection_grid(verbose=False)["p_c"]) * \
         len(rfi.injection_grid(verbose=False)["polarisation"])
     sev = st[st.factor.isin(["severity", "clean"])]
@@ -570,7 +593,7 @@ def aggregate_detectors() -> dict[str, pd.DataFrame]:
     rec, by_level = pd.DataFrame(rec), pd.DataFrame(by_level)
 
     # Detection metrics per severity level (counts recorded once per split).
-    dc = pd.read_csv(path("processed") / "stage7_detector_counts.csv.gz")
+    dc = _add_selected_counts(pd.read_csv(path("processed") / "stage7_detector_counts.csv.gz"))
     det_rows = []
     for (ev, lvl, dn), g in dc.groupby(["evaluation", "severity_level", "detector"]):
         t = g.groupby("station_id")[["tp", "fp", "fn", "tn"]].sum()
@@ -661,6 +684,20 @@ def merge_detector_rows() -> str:
         new = [c for c in r.columns if c.count("|") == 2 and c not in merged.columns]
         assert len(r) == len(merged)
         merged = merged.merge(r[keys + new], on=keys)
+    # "selected" detector columns: per row, the chosen detector of its fold.
+    chosen = _fold_selected_detector()
+    det = np.array([chosen[(e, k)] for e, k in zip(merged["evaluation"], merged["fold"])])
+    pairs = sorted({tuple(c.split("|")[:2]) for c in merged.columns if c.count("|") == 2})
+    new_cols = {}
+    for fs, mdl in pairs:
+        for pre in ("M3_", "M3b_"):
+            v = np.full(len(merged), np.nan, dtype="float32")
+            for dn in DETECTORS:
+                m = det == dn
+                if m.any():
+                    v[m] = merged[f"{fs}|{mdl}|{pre}{dn}"].to_numpy()[m]
+            new_cols[f"{fs}|{mdl}|{pre}selected"] = v
+    merged = pd.concat([merged, pd.DataFrame(new_cols, index=merged.index)], axis=1)
     out = path("processed") / "stage7_rows_detectors.csv.gz"
     merged.to_csv(out, index=False, compression=GZIP)
     return str(out)
