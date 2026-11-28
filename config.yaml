@@ -410,10 +410,13 @@ v2_study:
     # VH and VH-VV over the previous 5, 10 and 20 overpasses; change from the
     # station's robust median (VV, VH, VH-VV; whole observed series, as F3);
     # incidence angle; NDVI. Logistic regression uses the windowed z-scores only.
+    # The public OpenSAR Insight RFI model needs range-compressed complex (I/Q)
+    # Level-0 input and outputs SLC pixel masks; it cannot run on station-level
+    # GRD backscatter, so it is not included.
     learned:
       logistic: {C: 1.0, max_iter: 1000}
       gbc: {learning_rate: 0.1, max_leaf_nodes: 31, max_iter: 300}
-      rfc: {n_estimators: 300, min_samples_leaf: 5}
+      rfc: {n_estimators: 300, min_samples_leaf: 50}   # 50, not 5: keeps each forest near 0.1 GB (about 120k training rows)
     # Training data: in each outer fold, 20 injected copies of the training
     # stations; each station and copy draws one setting uniformly from the
     # injection grid, with a seed stream distinct from the test injections.
