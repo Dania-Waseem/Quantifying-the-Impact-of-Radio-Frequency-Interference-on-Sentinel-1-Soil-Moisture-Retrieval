@@ -497,6 +497,194 @@ def run_detectors(fsets: list[str], n_jobs: int | None = None) -> None:
 
 
 # --------------------------------------------------------------------------
+# Same-rows correction for discard (added after seeing results, sensitivity
+# analysis). In Phase B, M0_kept_<detector> sums M0 over every overpass that
+# the detector kept. A kept overpass of a station left with fewer than
+# min_obs overpasses has no discard prediction, so M3b and M0_kept were not
+# always scored on the same overpasses. This pass repeats the same injections
+# and flags (same seeds), finds those overpasses and sums M0 over them, so
+# that M0_kept minus this correction covers exactly the overpasses scored for
+# M3b. No model is refitted and no Phase B output is changed.
+# --------------------------------------------------------------------------
+
+def _kept_correction_task(ev: str, k: int, test: pd.DataFrame, fsets: list[str],
+                          sel_models: dict, include_cd: bool) -> pd.DataFrame:
+    from threadpoolctl import threadpool_limits
+
+    cfg = load_config()
+    grid = rfi.injection_grid(verbose=False)
+    sel = pd.read_csv(path("processed") / "stage7_detector_selection.csv")
+    choice, sel_det = _choice(sel, ev, k)
+    with threadpool_limits(1):
+        dets = {(n, p): joblib.load(path("models") / "stage7_detectors" / f"{ev}_fold{k}_{n}_{p}.joblib")
+                for n in LEARNED for p in POLS}
+        per = {}
+        for fset in fsets:
+            models = {fam: joblib.load(model_path(ev, fset, fam, k)) for fam in FAMILIES}
+            clean = derive(test, fset)
+            X0 = clean[features(fset)].to_numpy(float)
+            p0 = {fam: predict(m, X0) for fam, m in models.items()}
+            p0["selected"] = p0[sel_models[fset]]
+            per[fset] = (features(fset), p0)
+        cd = (joblib.load(path("models") / "stage2" / f"{ev}_VV_cd_fold{k}.joblib")
+              if include_cd else None)
+        clean = derive(test, fsets[0])
+        y = clean["sm"].to_numpy(float)
+        st = clean["station_id"].to_numpy()
+        labels = pd.unique(st)
+        codes = pd.Series(np.arange(len(labels)), index=labels)[st].to_numpy()
+        pos = pd.Series(np.arange(len(clean)), index=clean.index)
+        p0_cd = cd.predict(clean) if include_cd else None
+        sev_rank = {q: i + 1 for i, q in enumerate(grid["severity_q"])}
+        ext_rank = {round(e, 6): i + 1 for i, e in enumerate(grid["extent"])}
+        acc = {}
+
+        def add(lv, fs, n, dn, bi, p):
+            e = p - y[bi]
+            c = codes[bi]
+            S = np.column_stack([np.bincount(c, weights=v, minlength=len(labels)) for v in
+                                 (np.ones_like(e), e, e * e, np.abs(e), y[bi], y[bi] ** 2,
+                                  p, p * p, y[bi] * p)])
+            for factor, level in lv.items():
+                a = acc.setdefault((factor, level, fs, n, dn), np.zeros((len(labels), len(SUM_COLS))))
+                a += S
+
+        for q, rho, pc, pol in product(grid["severity_q"], grid["extent"], grid["p_c"],
+                                       grid["polarisation"]):
+            lv = {"severity": sev_rank[q], "extent": ext_rank[round(rho, 6)]}
+            for s in range(cfg["n_seeds"]):
+                g = rng("test_injection", ev, k, q, rho, pc, pol, s)
+                obs = rfi.inject(test, grid["sir"][q], rho, pc, pol, g)
+                fl = _flags(obs, choice, dets)
+                for dn in DETECTORS:
+                    kept = rfi.discard(obs, fl[dn])
+                    ipos = pos[kept.index].to_numpy()
+                    for fset, (cols, p0) in per.items():
+                        bad = ~np.isfinite(derive(kept, fset)[cols].to_numpy(float)).all(axis=1)
+                        if bad.any():
+                            bi = ipos[bad]
+                            for n, pv in p0.items():
+                                add(lv, fset, n, dn, bi, pv[bi])
+                    if include_cd:
+                        bad = ~np.isfinite(np.asarray(cd.predict(kept), float))
+                        if bad.any():
+                            bi = ipos[bad]
+                            add(lv, "VV", "cd", dn, bi, p0_cd[bi])
+    out = []
+    for (factor, level, fs, n, dn), a in acc.items():
+        t = pd.DataFrame(a, columns=SUM_COLS)
+        t.insert(0, "station_id", labels)
+        out.append(t.assign(evaluation=ev, fold=k, factor=factor, level=level, feature_set=fs,
+                            model=n, variant=f"M0_kept_{dn}", selected_detector=sel_det))
+    return pd.concat(out, ignore_index=True) if out else pd.DataFrame()
+
+
+def run_kept_correction(fsets: tuple = ("F2", "F3", "F4"), n_jobs: int | None = None) -> None:
+    """Writes data/processed/stage7_detector_kept_correction.csv.gz (local)."""
+    n_jobs = load_config()["experiment"]["n_jobs"] if n_jobs is None else n_jobs
+    rfi.injection_grid()
+    splits = evaluation_splits(load_matchups())
+    sel_models = {}
+    for fset in fsets:
+        msel = pd.read_csv(path("processed") / f"stage7_models_selection_{fset}.csv")
+        sel_models[fset] = msel.groupby(["evaluation", "fold"])["selected_family"].first().to_dict()
+    t0 = time.time()
+    res = Parallel(n_jobs=n_jobs, max_nbytes=None, verbose=5)(
+        delayed(_kept_correction_task)(ev, k, te, list(fsets),
+                                       {f: sel_models[f][(ev, k)] for f in fsets}, True)
+        for ev, k, _, te in splits)
+    print(f"kept-row correction done in {time.time() - t0:.0f} s", flush=True)
+    pd.concat(res, ignore_index=True).to_csv(
+        path("processed") / "stage7_detector_kept_correction.csv.gz", index=False, compression=GZIP)
+
+
+def _same_rows_m0(st: pd.DataFrame) -> pd.DataFrame:
+    """Adds M0_same_<detector>: M0 on exactly the overpasses scored for
+    M3b_<detector> (M0_kept minus the correction). Checks that the overpass
+    counts then equal those of M3b for every station, level and model."""
+    k = ["evaluation", "fold", "factor", "level", "feature_set", "model", "station_id"]
+    cfile = path("processed") / "stage7_detector_kept_correction.csv.gz"
+    corr = pd.read_csv(cfile) if cfile.exists() else pd.DataFrame(columns=k + ["variant"] + SUM_COLS)
+    parts = []
+    for dn in DETECTORS:
+        kept = st[st.variant == f"M0_kept_{dn}"].set_index(k)
+        c = corr[corr.variant == f"M0_kept_{dn}"].set_index(k)[SUM_COLS]
+        same = kept.copy()
+        same[SUM_COLS] = kept[SUM_COLS].sub(c.reindex(kept.index).fillna(0.0))
+        m3b = st[st.variant == f"M3b_{dn}"].set_index(k)["n"].reindex(same.index).fillna(0.0)
+        bad = (same["n"] - m3b).abs() > 1e-6
+        assert not bad.any(), f"same-rows check failed for {dn}: {int(bad.sum())} keys"
+        parts.append(same.reset_index().assign(variant=f"M0_same_{dn}"))
+    return pd.concat([st] + parts, ignore_index=True)
+
+
+SENS_LABEL = "added after seeing results, sensitivity analysis"
+
+
+def discard_same_rows(sev: pd.DataFrame) -> pd.DataFrame:
+    """Discard error against M0 on exactly the overpasses each detector kept,
+    for every detector and every model (h3 primary models marked). Pooled
+    over all settings and per severity level, with a station bootstrap; a
+    paired per-station comparison with the rolling z-score (unadjusted p).
+    Outside the declared H3 test and outside the v2 Holm family."""
+    from .stats import _counts as boot_counts, _pct, metrics_from_sums, wilcoxon_one_sided
+
+    rows = []
+    for (ev, fs, mdl), g in sev.groupby(["evaluation", "feature_set", "model"]):
+        labels = np.sort(g.loc[g.variant == "M0", "station_id"].unique())
+        n_lev = g.loc[g.factor == "severity", "level"].nunique()
+
+        def S(variant, level):
+            x = g[(g.variant == variant) & (g.factor == "severity")]
+            if level is not None:
+                x = x[x.level == level]
+            return x.groupby("station_id")[SUM_COLS].sum().reindex(labels).fillna(0).to_numpy()
+
+        def st_rmse(T):
+            with np.errstate(all="ignore"):
+                return np.sqrt(T[:, SUM_COLS.index("e2")] / T[:, SUM_COLS.index("n")])
+
+        for scope, level in [("all settings", None)] + \
+                [(f"severity level {l}", l) for l in range(1, n_lev + 1)]:
+            c = boot_counts(len(labels), "stage7_same_rows", ev, fs, mdl, scope)
+            gap_station = {}
+            for dn in DETECTORS + ["selected"]:
+                sb, s0 = S(f"M3b_{dn}", level), S(f"M0_same_{dn}", level)
+                rb, r0 = metrics_from_sums(sb.sum(0))["rmse"], metrics_from_sums(s0.sum(0))["rmse"]
+                gb = metrics_from_sums(c @ sb)["rmse"] - metrics_from_sums(c @ s0)["rmse"]
+                lo, hi = _pct(gb[np.isfinite(gb)])
+                gap_station[dn] = st_rmse(sb) - st_rmse(s0)
+                rows.append({"evaluation": ev, "feature_set": fs, "model": mdl,
+                             "model_role": _label(fs, mdl), "scope": scope, "detector": dn,
+                             "n_stations": int((sb[:, 0] > 0).sum()),
+                             "n_scored": float(sb[:, 0].sum()),
+                             "rmse_discard": rb, "rmse_M0_same_rows": r0, "gap": rb - r0,
+                             "gap_ci_low": lo, "gap_ci_high": hi, "label": SENS_LABEL})
+            # Paired comparison with the rolling z-score: per station,
+            # gap(zscore_default) minus gap(detector); positive favours the detector.
+            for r in rows[-len(DETECTORS) - 1:]:
+                dn = r["detector"]
+                if dn == "zscore_default":
+                    continue
+                d = gap_station["zscore_default"] - gap_station[dn]
+                d = d[np.isfinite(d)]
+                if len(d) < 5:
+                    continue
+                w = wilcoxon_one_sided(d, np.zeros(len(d)))
+                cc = boot_counts(len(d), "stage7_same_rows_pair", ev, fs, mdl, scope, dn)
+                plo, phi = _pct((cc @ d) / len(d))
+                r.update({"vs_zscore_mean_diff": float(d.mean()), "vs_zscore_ci_low": plo,
+                          "vs_zscore_ci_high": phi, "vs_zscore_median_diff": float(np.median(d)),
+                          "vs_zscore_n_stations": len(d), "vs_zscore_z": w["z"],
+                          "vs_zscore_p_unadjusted": w["p"]})
+    out = pd.DataFrame(rows)
+    out["note"] = ("not part of the declared H3 test and not in the v2 Holm family; "
+                   "vs_zscore difference = gap(rolling z-score) minus gap(detector), "
+                   "positive favours the detector")
+    return out
+
+
+# --------------------------------------------------------------------------
 # Aggregation, H3 test and the v2 Holm family
 # --------------------------------------------------------------------------
 
@@ -518,7 +706,7 @@ def _add_selected_sums(st: pd.DataFrame) -> pd.DataFrame:
     variants of the detector chosen in that fold, copied row for row."""
     parts = []
     for dn in DETECTORS:
-        for pre in ("M3_", "M3b_", "M0_kept_"):
+        for pre in ("M3_", "M3b_", "M0_kept_", "M0_same_"):
             x = st[(st.variant == f"{pre}{dn}") & (st.selected_detector == dn)]
             parts.append(x.assign(variant=f"{pre}selected"))
     return pd.concat([st] + parts, ignore_index=True)
@@ -537,7 +725,7 @@ def aggregate_detectors() -> dict[str, pd.DataFrame]:
              if (path("processed") / f"stage7_detector_station_sums_{f}.csv.gz").exists()]
     st = pd.concat([pd.read_csv(path("processed") / f"stage7_detector_station_sums_{f}.csv.gz")
                     for f in fsets], ignore_index=True)
-    st = _add_selected_sums(st)
+    st = _add_selected_sums(_same_rows_m0(st))
     n_runs = load_config()["n_seeds"] * len(rfi.injection_grid(verbose=False)["p_c"]) * \
         len(rfi.injection_grid(verbose=False)["polarisation"])
     sev = st[st.factor.isin(["severity", "clean"])]
@@ -583,7 +771,7 @@ def aggregate_detectors() -> dict[str, pd.DataFrame]:
                        "share_ci_low": rlo, "share_ci_high": rhi,
                        "flag": "" if base["D_significant"] else "D not significant"}
                 if method == "discard":
-                    sk = S(f"M0_kept_{det}", level)
+                    sk = S(f"M0_same_{det}", level)
                     rk = (metrics_from_sums(sk.sum(0))["rmse"], metrics_from_sums(c @ sk)["rmse"])
                     gap_b = rv[1] - rk[1]
                     row["rmse_M0_same_rows"] = rk[0]
@@ -618,7 +806,8 @@ def aggregate_detectors() -> dict[str, pd.DataFrame]:
     out = {"stage7_detector_recovery": rec, "stage7_detector_recovery_by_severity": by_level,
            "stage7_detector_detection": detection, "stage7_detector_selection": sel,
            "stage7_detector_chosen": chosen, "stage7_detector_h3": h3,
-           "stage7_v2_family": family}
+           "stage7_v2_family": family,
+           "stage7_detector_discard_same_rows": discard_same_rows(sev)}
     for name, t in out.items():
         t.to_csv(path("results_aggregate") / f"{name}.csv", index=False)
     return out
