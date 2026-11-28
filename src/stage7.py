@@ -172,11 +172,11 @@ def conditional_metrics(rows: pd.DataFrame, scen: pd.DataFrame) -> pd.DataFrame:
 # Drought events
 # --------------------------------------------------------------------------
 
-def event_metrics(rows: pd.DataFrame, scen: pd.DataFrame) -> pd.DataFrame:
+def event_metrics(rows: pd.DataFrame, scen: pd.DataFrame, flip_variants=None) -> pd.DataFrame:
     """Drought-alert skill and flip rates against M0, with bootstrap intervals."""
     cfg = load_config()["v2_study"]["metrics"]
     q = cfg["drought_quantile"]
-    flip_vars = cfg["flip_variants"]
+    flip_vars = list(flip_variants) if flip_variants else cfg["flip_variants"]
     pcols = prediction_columns(rows.columns)
     # Threshold per station from the observed values of one scenario and seed
     # (the observations are the same in every scenario and seed).
@@ -245,7 +245,8 @@ def event_metrics(rows: pd.DataFrame, scen: pd.DataFrame) -> pd.DataFrame:
     return t.merge(scen, on="scenario", how="left")
 
 
-def run_stage7_metrics(rows_file=None, scen_file=None, tag: str = "") -> dict[str, pd.DataFrame]:
+def run_stage7_metrics(rows_file=None, scen_file=None, tag: str = "",
+                       flip_variants=None) -> dict[str, pd.DataFrame]:
     """Compute and save the conditional and event metrics for a per-row file.
 
     Defaults to the cached Stage 4 rows. ``tag`` is appended to the output
@@ -257,7 +258,7 @@ def run_stage7_metrics(rows_file=None, scen_file=None, tag: str = "") -> dict[st
     rows = load_rows(rows_file)
     scen = pd.read_csv(scen_file)
     cond = conditional_metrics(rows, scen)
-    ev = event_metrics(rows, scen)
+    ev = event_metrics(rows, scen, flip_variants)
     cond.to_csv(path("results_aggregate") / f"stage7_conditional{tag}.csv", index=False)
     ev.to_csv(path("results_aggregate") / f"stage7_events{tag}.csv", index=False)
     return {"conditional": cond, "events": ev}
