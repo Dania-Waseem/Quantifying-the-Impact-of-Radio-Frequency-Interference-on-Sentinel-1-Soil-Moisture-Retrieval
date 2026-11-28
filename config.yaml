@@ -378,6 +378,64 @@ v2_study:
   h1_test:
     factors: [severity, extent]
     primary_evaluation: USCRN_cv
+  # H3 (detection quality), declared on 2026-11-28 before any detector run.
+  h3:
+    # Models where H1 found damage. Ridge (and the inner-selected model, which
+    # is ridge in most folds) uses the radar signal weakly and has near-zero
+    # damage, so recovery G is not meaningfully defined for it; ridge and
+    # "selected" are still run and reported, labelled "not informative for
+    # recovery".
+    primary_models:
+      F2: [rf, xgb, hgb, rf_grid]
+      F3: [rf, xgb, hgb, rf_grid]
+      F4: [rf, xgb, hgb, rf_grid]
+      VV: [cd]
+    not_informative_for_recovery: [ridge, selected]
+    # Recovery is reported only where the damage D is significantly above zero
+    # (95% cluster bootstrap interval of D entirely above 0); elsewhere G is
+    # shown but flagged "D not significant".
+    recovery_only_if_damage_significant: true
+    # Test: per station, G(selected stronger detector) minus G(rolling z-score,
+    # window 10, threshold 3), pooled over the full injection grid and seeds;
+    # one-sided Wilcoxon signed-rank (greater), separately for fill and
+    # discard; in the v2 Holm family; on the primary models, USCRN_cv.
+    test: {baseline_detector: zscore_default, method: [fill, discard], evaluation: USCRN_cv}
+  detectors:
+    zscore_default: {window: 10, tau: 3.0}          # the v1 detector (baseline)
+    zscore_grid: {window: [5, 10, 20], tau: [2.0, 2.5, 3.0, 3.5, 4.0]}
+    # Learned detectors: standard classifiers used as stronger mitigation
+    # baselines (not a new detector contribution). One classifier per
+    # polarisation, label = true injection flag of that polarisation.
+    # Features from PAST overpasses of the same station: robust z-scores of VV,
+    # VH and VH-VV over the previous 5, 10 and 20 overpasses; change from the
+    # station's robust median (VV, VH, VH-VV; whole observed series, as F3);
+    # incidence angle; NDVI. Logistic regression uses the windowed z-scores only.
+    learned:
+      logistic: {C: 1.0, max_iter: 1000}
+      gbc: {learning_rate: 0.1, max_leaf_nodes: 31, max_iter: 300}
+      rfc: {n_estimators: 300, min_samples_leaf: 5}
+    # Training data: in each outer fold, 20 injected copies of the training
+    # stations; each station and copy draws one setting uniformly from the
+    # injection grid, with a seed stream distinct from the test injections.
+    n_train_copies: 20
+    # Inner selection on training stations only (4 inner station folds): for
+    # each detector the threshold (classifier probability, or the z-score grid)
+    # that maximises the pooled inner F1 over both polarisations; then the
+    # "selected" stronger detector is the one with the highest inner F1 among
+    # zscore_grid, logistic, gbc, rfc (and the public OpenSAR detector if usable).
+    inner_folds: 4
+    probability_thresholds: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+    oracle: true                                    # true flags, upper bound
+  # Exploratory subgroups (own Holm family, labelled exploratory everywhere),
+  # from the per-row predictions of the 7 Stage 4 scenarios.
+  subgroups:
+    ndvi_tercile: "per station: terciles of that station's NDVI"
+    rain: "precipitation sum over the 3 days before the acquisition date above the 75th percentile of that sum over the training stations of the same fold (wet) versus the rest"
+    sm_state: "observed soil moisture above versus below the station median"
+    season: "month terciles (January to April, May to August, September to December); no growing-season field exists in the data"
+    # Test: per station, D in one group minus D in the other (high minus low
+    # tercile for NDVI), two-sided Wilcoxon signed-rank, Holm within this
+    # exploratory family.
   # Stage 7 metrics on per-row predictions (conditional view and drought events).
   metrics:
     drought_quantile: 0.30        # alert when soil moisture is below the station's own 30th percentile of observed soil moisture
