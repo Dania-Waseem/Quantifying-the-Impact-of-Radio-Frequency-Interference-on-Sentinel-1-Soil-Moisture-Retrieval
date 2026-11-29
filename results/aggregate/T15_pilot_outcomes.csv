@@ -1,0 +1,13 @@
+Pilot hypothesis,Feature set,Stations,Median difference or estimate,p,Holm-adjusted p (pilot family),Pilot verdict (unchanged)
+Old H3: mediation (indirect effect of mitigation via backscatter error),All features (with rain),76,0.00064,< 0.001,0.001,not supported
+Old H5: RFI-aware training adds recovery to detect and fill,All features (with rain),76,-0.00127,0.999,1.000,not supported
+Old H6: moderation by vegetation (NDVI upper tercile),All features (with rain),76,0.00070,0.493,1.000,not supported
+Old H6: moderation by polarisation (VH contaminated),All features (with rain),76,-0.00032,0.394,1.000,not supported
+Old H3: mediation (indirect effect of mitigation via backscatter error),Without rain features,76,0.00030,0.218,0.870,not supported
+Old H5: RFI-aware training adds recovery to detect and fill,Without rain features,76,-0.00103,0.999,1.000,not supported
+Old H6: moderation by vegetation (NDVI upper tercile),Without rain features,76,0.00018,0.927,1.000,not supported
+Old H6: moderation by polarisation (VH contaminated),Without rain features,76,-0.00090,0.116,0.582,not supported
+Old H3: mediation (indirect effect of mitigation via backscatter error),Relative backscatter,76,0.00034,0.034,0.170,not supported
+Old H5: RFI-aware training adds recovery to detect and fill,Relative backscatter,76,-0.00224,1.000,1.000,not supported
+Old H6: moderation by vegetation (NDVI upper tercile),Relative backscatter,76,-0.00405,0.152,0.608,not supported
+Old H6: moderation by polarisation (VH contaminated),Relative backscatter,76,-0.00086,0.415,1.000,not supported

@@ -1,0 +1,7 @@
+Analysis,When added,Label,Result file,In the Holm family
+Discard on the same overpasses (clean error on exactly the overpasses each detector kept),after seeing the H3 results,"added after seeing results, sensitivity analysis",stage7_detector_discard_same_rows.csv,no
+"Subgroups by soil moisture state, recent rain, NDVI tercile and season",after seeing the H1 results,exploratory (not part of the formal hypotheses),"stage7_subgroups_metrics.csv, stage7_subgroups_tests.csv",no
+Stress test beyond the observed severity and extent (P90 to P100),"declared before the run, as a sensitivity analysis",sensitivity analysis,"stage7_stress_summary.csv, stage7_stress_breakpoints.csv",no
+Within-station correlation of clean predictions (ridge regression diagnostic figure),while making the figures,"descriptive, derived from stored per-row predictions",figure only (no new result file),no
+Drought alert transitions from clean to contaminated predictions,while making the figures,"descriptive, derived from stored per-row predictions",figure only (no new result file),no
+Share of overpasses kept after discard,while making the figures,"descriptive, derived from stored station sums",figure only (no new result file),no

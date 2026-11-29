@@ -1,0 +1,7 @@
+Hypothesis,Research question,Status,Result,Smallest Holm-adjusted p
+H1,RQ2,formal test (final Holm family of 116 tests),24 of 38 tests significant,< 0.001
+H2,RQ2,formal test (final Holm family of 116 tests),0 of 26 tests significant,0.187
+H3,RQ3,formal test (final Holm family of 116 tests),7 of 26 tests significant,< 0.001
+H4,RQ3,formal test (final Holm family of 116 tests),26 of 26 tests significant,< 0.001
+H5,RQ1,descriptive (no formal test),"Drought alert skill on clean input (harmonic mean of alert precision and recall) across models: OzNet, cross-validation 31 to 61%; OzNet, transfer from USCRN 1 to 41%; USCRN, cross-validation 33 to 43%. Alerts flipped by RFI on 1.3 to 9.4% of contaminated overpasses at severity P90 (USCRN, cross-validation)",not tested
+H6,RQ4,descriptive (no formal test); classes with fewer than 5 stations descriptive only,"USCRN, tree models on the three radar feature sets: grassland (61 stations): damage 0.02 to 0.32 (10^-3 m³/m³); shrubland (5 stations): damage 0.06 to 1.39 (10^-3 m³/m³); bare or sparse (5 stations): damage 0.15 to 1.52 (10^-3 m³/m³); cropland (3 stations): damage 0.23 to 2.10 (10^-3 m³/m³); other (2 stations): damage 0.12 to 1.34 (10^-3 m³/m³)",not tested
