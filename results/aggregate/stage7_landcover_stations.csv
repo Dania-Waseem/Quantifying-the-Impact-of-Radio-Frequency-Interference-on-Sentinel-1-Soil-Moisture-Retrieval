@@ -1,0 +1,8 @@
+network,landcover_class,n_stations,worldcover_codes
+OZNET,crop,4,40
+OZNET,grass,8,30
+USCRN,bare,5,60
+USCRN,crop,3,40
+USCRN,grass,61,30
+USCRN,other,2,"10, 50, 70, 80, 90, 95, 100"
+USCRN,shrub,5,20
