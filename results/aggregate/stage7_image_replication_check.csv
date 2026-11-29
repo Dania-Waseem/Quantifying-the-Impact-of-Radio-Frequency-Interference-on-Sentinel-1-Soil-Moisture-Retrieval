@@ -1,0 +1,2 @@
+maps_compared,maps_total,max_abs_diff_output_psnr_db,max_abs_diff_output_ssim,max_abs_diff_input_psnr_db,note
+8192,8192,0.09340307636569634,0.00024084912146848936,3.552713678800501e-15,CPU FP32 channels_last inference against the stored GPU FP32 evaluation

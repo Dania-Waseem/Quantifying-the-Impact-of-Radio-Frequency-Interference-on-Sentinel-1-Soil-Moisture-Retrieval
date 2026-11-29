@@ -372,6 +372,63 @@ s[(s.evaluation == "USCRN_cv") & (s.scope == "all settings")].round(4)"""),
     ])
 
 
+def nb10() -> None:
+    """Notebook 10: persistence (H2), land cover (H6), image comparison (H4), stress."""
+    write("10_v2_persistence_image.ipynb", [
+        cell("markdown", """# 10 v2: persistence, land cover, image-domain comparison, stress
+
+Declared in `config.yaml` (`v2_study`: `h2`, `h6_landcover`, `h4`,
+`stress_sensitivity`) before any run. Findings kept from Prompt 3: no learned
+detector gives clean recovery; fill does not recover even with the oracle;
+D is small and the "D not significant" flags stay on every recovery table.
+
+* **H2 (persistence):** random, block and station contamination with the h2
+  models and detectors; persistent D minus random D per station (v2 Holm family).
+* **H6 (land cover, optional):** D and G by WorldCover class from the Prompt 3
+  runs; classes with fewer than 5 stations are descriptive only; no formal test.
+* **H4 (image to product):** RFI-Patch RFI-1 holds ONE copied interference
+  pattern; the U-Net run is an implementation replication of the baseline, not
+  a reproduction. Suppressors are scored with the authors' 8-bit map PSNR and
+  SSIM and by their residual interference power; the measured power reduction
+  gives variant M2 in the soil moisture pipeline. M2 assumes the image-domain
+  power reduction carries over to the backscatter excess one to one, so it is
+  an optimistic bound for image suppression, not a measured product. The rank
+  correlation uses few suppressors and is descriptive.
+* **Stress (sensitivity, outside the Holm family):** severity at which D
+  reaches 5% and 10% of the clean RMSE.
+
+The baseline data, code and checkpoint are read from a local folder outside
+git (`v2_study.h4.local_dir`). Logic in `src/stage7_persistence.py`,
+`src/stage7_landcover.py`, `src/stage7_image.py`, `src/stage7_stress.py`."""),
+        cell("code", SETUP),
+        cell("code", """from src.stage7_persistence import run_persistence, aggregate_persistence
+from src.stage7_landcover import run_landcover
+from src.stage7_stress import run_stress, aggregate_stress
+from src.stage7_image import run_image, run_bridge, aggregate_bridge
+
+run_persistence()
+h2 = aggregate_persistence()
+lc = run_landcover()
+run_stress()
+stress = aggregate_stress()
+img = run_image()
+run_bridge()
+h4 = aggregate_bridge()"""),
+        cell("markdown", "## H2: persistent minus random damage (v2 Holm family)"),
+        cell("code", "h2[\"stage7_persistence_h2\"].round(5)"),
+        cell("markdown", "## Land cover (descriptive where fewer than 5 stations)"),
+        cell("code", """s = lc["stage7_landcover_summary"]
+s[(s.evaluation == "USCRN_cv") & (s.quantity == "D")].round(4)"""),
+        cell("markdown", "## Image domain: 8-bit map PSNR / SSIM and residual interference power"),
+        cell("code", "img[\"stage7_image_metrics\"].round(3)"),
+        cell("markdown", "## H4 (declared test) and the descriptive rank correlation"),
+        cell("code", "h4[\"stage7_image_h4\"].round(5)"),
+        cell("code", "h4[\"stage7_image_rank_correlation\"]"),
+        cell("markdown", "## Stress sensitivity (sensitivity, outside the Holm family)"),
+        cell("code", "stress[\"stage7_stress_breakpoints\"]"),
+    ])
+
+
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1:          # generate selected notebooks only, e.g. "nb08"

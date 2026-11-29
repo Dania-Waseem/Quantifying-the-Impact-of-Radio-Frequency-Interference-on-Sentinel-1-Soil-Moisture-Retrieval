@@ -1,0 +1,2 @@
+suppressor,status,reason,note
+selected,not applicable,"the stronger detector's classifiers need station features (VV, VH and VH-VV z-scores, incidence angle, NDVI) that a single-channel SAR image does not have","RFI-Patch holds one copied interference pattern (the same azimuth block in all 16 files); the U-Net run is an implementation replication of the baseline, not a reproduction of the paper"
