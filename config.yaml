@@ -444,3 +444,114 @@ v2_study:
     drought_quantile: 0.30        # alert when soil moisture is below the station's own 30th percentile of observed soil moisture
     n_bootstrap: 5000             # cluster bootstrap over stations
     flip_variants: [M1, M3, M3b, M4]
+  # ------------------------------------------------------------------------
+  # H2, H4, H6 and the stress sensitivity, declared on 2026-11-29 before any
+  # of these runs. Findings so far that this design keeps: no learned detector
+  # gives clean recovery; fill does not recover even with the oracle; D is
+  # small, and the "D not significant" flags stay on every recovery table.
+  # Before this declaration only a feasibility check was run: the committed
+  # U-Net checkpoint was loaded on CPU and scored on 16 test maps, which
+  # matched the stored GPU evaluation (largest PSNR difference 0.0002 dB).
+  # ------------------------------------------------------------------------
+  # Models for H2, H4, H6 and the stress sensitivity (= h3 primary models).
+  h2_models:
+    F2: [rf, xgb, hgb, rf_grid]
+    F3: [rf, xgb, hgb, rf_grid]
+    F4: [rf, xgb, hgb, rf_grid]
+    VV: [cd]
+  # Detectors for fill (M3) and discard (M3b): the v1 rolling z-score, the
+  # inner-selected stronger detector of each fold (Prompt 3 models, unchanged)
+  # and the oracle (true injection flags).
+  h2_detectors: [zscore_default, selected, oracle]
+  # H2 (persistence). Modes: random (Stage 3 contamination, each acquisition
+  # hit with probability p_c = fraction, Stage 3 seed streams, so random runs
+  # reproduce the Prompt 3 sums), block and station (follow-up definitions and
+  # seed streams, config followup.persistent). Settings: fraction 0.25 and
+  # 0.5, severity P50 and P90, extent P50 and P90, both polarisations, 10
+  # seeds, all splits; models h2_models; detectors h2_detectors.
+  # Reported per mode: D, G for fill and discard, the discard gap to M0 on
+  # exactly the overpasses scored for discard, and the drought-alert flip rate
+  # (station 30th percentile of observed soil moisture; variant against M0;
+  # on RFI-hit overpasses and on all overpasses).
+  h2:
+    modes: [random, block, station]
+    # Test: per station, D pooled over the 8 settings and 10 seeds in a
+    # persistent mode minus D pooled the same way in random mode; one-sided
+    # Wilcoxon signed-rank (greater); separately for block and station; on
+    # h2_models, USCRN_cv; in the v2 Holm family.
+    test: {evaluation: USCRN_cv, compare: [block, station], against: random}
+  # H6 (optional, RQ4): D and G by land cover class from the station's ESA
+  # WorldCover code (column lc, one code per station), over the full Stage 3
+  # grid (the Prompt 3 runs; no new run), on h2_models and h2_detectors, per
+  # evaluation, with a station bootstrap within each class. Classes with fewer
+  # than 5 stations in an evaluation are descriptive only (point estimates,
+  # no interval). No formal test, not in the v2 Holm family.
+  h6_landcover:
+    classes: {grass: [30], shrub: [20], bare: [60], crop: [40], other: [10, 50, 70, 80, 90, 95, 100]}
+    min_stations: 5
+  # H4 (image to product).
+  h4:
+    suppressors: [unet_baseline, stft_mask, zscore_default, selected, oracle]
+    # Image data: RFI-Patch RFI-1 from BR_Baseline_implementation (16 complex
+    # stacks, ss[0] clean and ss[1..4] the same scene at SIR 0, -10, -20 and
+    # -30 dB). It holds one copied interference pattern (one azimuth block,
+    # the same in every file). Files are read from a local folder outside git.
+    local_dir: ~/rfi_local/br_baseline
+    # Scenes: the frozen test scenes of the baseline run (s3 and third, seed
+    # 42 split), every RFI-affected azimuth line at each SIR (8,192 maps), as
+    # in the baseline evaluator. Representation: the baseline's 512 x 512
+    # magnitude STFT maps of each line (Hamming 64 symmetric, n_fft 512,
+    # hop 1, centred, fftshift, linear magnitude).
+    test_scenes: [s3, third]
+    # unet_baseline: committed checkpoint epoch_100 of run unet_official_fp32
+    # (trained on RFI-1 at all four SIRs), FP32 inference on CPU, the map
+    # normalization it was trained with. An implementation replication of
+    # the U-Net baseline, not a reproduction of the paper.
+    unet_checkpoint: repro_magmap_runs-20261125T155216Z-1-001/repro_magmap_runs/unet_official_fp32/checkpoints/epoch_100.pt
+    # stft_mask: classical, no network, STFT settings of Algorithm 1 (the
+    # same maps). Per map, frequency-row power = mean over time of |M|^2;
+    # robust z of its dB value across rows (median, 1.4826 MAD); rows with
+    # z > 3 are flagged and their cells set to the median magnitude of the
+    # unflagged rows in the same time column.
+    stft_mask: {tau: 3.0}
+    # zscore_default and oracle: the station fill applied to the slice as a
+    # series of azimuth lines (one line = one acquisition). zscore_default
+    # flags lines with the v1 rolling z-score (window 10, tau 3, min history
+    # 5) on the line's mean power in dB; oracle flags the truly affected
+    # lines. A flagged line's map is replaced by the elementwise median of the
+    # maps of the previous k = fill.k unflagged lines.
+    # selected: the stronger detector needs station features (VV, VH and
+    # VH-VV z-scores, angle, NDVI) that a single-channel SAR image does not
+    # have; it cannot run on RFI-Patch and is reported as not applicable.
+    # Metrics: 8-bit map PSNR and SSIM as in the authors' test script (mean
+    # over maps, per scene and SIR); residual interference power
+    # sum (M_hat - M_clean)^2 over the maps relative to sum M_clean^2, in dB,
+    # before (polluted input) and after suppression. Power reduction factor
+    # r(SIR) = residual after / residual before, pooled over the test maps.
+    # Bridge, variant M2_<suppressor>: on the contaminated overpasses (same
+    # Stage 3 grid, seeds and folds) the linear excess is scaled,
+    # sigma = sigma_clean * (1 + r(SIR_p) * rho * 10^(-SIR_p / 10)), per
+    # polarisation; log10 r is interpolated linearly in SIR between the
+    # measured levels and held constant beyond them (most soil moisture grid
+    # SIRs are above 0 dB, where r(0 dB) applies). F2, F3, F4 and change
+    # detection with h2_models; no detector step.
+    # Test: per station, RMSE(M3, rolling z-score fill) minus RMSE(M2) pooled
+    # over the full grid and seeds; one-sided Wilcoxon signed-rank (greater);
+    # for M2 of unet_baseline and stft_mask; h2_models; USCRN_cv; v2 Holm
+    # family. M2 of the line fills (zscore_default, oracle) is reported, not
+    # tested. Spearman rank correlation between the PSNR gain (output minus
+    # input 8-bit map PSNR, mean over SIRs) and G(M2) on USCRN_cv, over the
+    # suppressors with both values (at most four): descriptive only.
+    test: {evaluation: USCRN_cv, tested_suppressors: [unet_baseline, stft_mask], against: M3_zscore_default}
+  # Stress sensitivity (labelled sensitivity everywhere; outside the v2 Holm
+  # family): the follow-up stress grid (severity P90, P95, P99, P100 x extent
+  # P90, P95, P99, P100 x p_c 0.25 and 0.5, both polarisations, follow-up
+  # seeds, 10 seeds, all splits), M0 and M1 on h2_models. For each model,
+  # extent and p_c: the lowest severity level at which D / RMSE_M0 reaches
+  # 0.05 and 0.10; interval from the same breakpoint in each of the 5000
+  # station bootstrap resamples (2.5 and 97.5 percentiles over the ordered
+  # levels; "not reached" counts as above P100), with the share of resamples
+  # in which the threshold is reached.
+  stress_sensitivity:
+    label: sensitivity
+    thresholds: [0.05, 0.10]
