@@ -306,6 +306,72 @@ o.pivot_table(index=["evaluation", "feature_set", "model", "selected_share"],
     ])
 
 
+def nb09() -> None:
+    """Notebook 09: stronger detector baselines (H3) and exploratory subgroups."""
+    write("09_v2_detectors.ipynb", [
+        cell("markdown", """# 09 v2 detectors: H3 and exploratory subgroups
+
+The study measures the downstream effect of RFI on Sentinel-1 soil moisture;
+it does not propose a new RFI detector. The learned detectors here (logistic
+regression, gradient boosted classifier, random forest classifier) are
+stronger mitigation baselines built from standard classifiers, compared with
+the v1 rolling z-score, a z-score grid and an oracle (the injected mask).
+Thresholds and the chosen ("selected") detector come from inner validation on
+training stations only (inner F1). Fill and discard are run with every
+detector on F2, F3, F4 and change detection over the full injection grid with
+the Stage 3 seeds. H3: per station, recovery G of the selected detector minus
+G of the rolling z-score, one-sided Wilcoxon, in the v2 Holm family (with H1).
+Logic in `src/detector_learned.py`, `src/stage7.py`, `src/stage7_subgroups.py`.
+
+Two analyses here are not part of the formal hypotheses:
+* **Discard on the same overpasses (added after seeing results, sensitivity
+  analysis).** Discard is scored only on the overpasses a detector keeps, so
+  its G mixes recovery with a change of the scored rows. This compares the
+  discard error with M0 on exactly the overpasses each detector kept. Outside
+  the declared H3 test and outside the v2 Holm family.
+* **Subgroups (EXPLORATORY).** Own Holm family."""),
+        cell("code", SETUP),
+        cell("code", """from src.detector_learned import (train_detectors, run_detectors, run_kept_correction,
+                                  aggregate_detectors, merge_detector_rows, FLIP_VARIANTS)
+from src.stage7 import run_stage7_metrics
+from src.stage7_subgroups import run_subgroups
+from src.config import path
+
+train_detectors()
+for fset in ["F2", "F3", "F4"]:
+    run_detectors([fset])
+run_kept_correction()
+out = aggregate_detectors()
+rows_file = merge_detector_rows()
+metrics = run_stage7_metrics(rows_file, path("results_aggregate") / "stage4_scenarios.csv",
+                             tag="_detectors", flip_variants=FLIP_VARIANTS)
+sub = run_subgroups()"""),
+        cell("markdown", "## Chosen detector per outer fold (inner F1 on training stations)"),
+        cell("code", "out[\"stage7_detector_chosen\"]"),
+        cell("markdown", "## Detection per severity level (USCRN, both polarisations pooled)"),
+        cell("code", """d = out["stage7_detector_detection"]
+d[d.evaluation == "USCRN_cv"].pivot_table(index=["detector", "severity_level"],
+                                          columns="quantity", values="estimate").round(3)"""),
+        cell("markdown", "## Recovery G and share recovered, fill and discard (USCRN, all settings)"),
+        cell("code", """r = out["stage7_detector_recovery"]
+r[r.evaluation == "USCRN_cv"][["feature_set", "model", "model_role", "method", "detector", "D",
+                               "D_significant", "G", "G_ci_low", "G_ci_high", "share_recovered",
+                               "gap_to_M0_same_rows"]].round(4)"""),
+        cell("markdown", "## H3 (declared test; v2 Holm family)"),
+        cell("code", "out[\"stage7_detector_h3\"].round(4)"),
+        cell("markdown", """## Discard on the same overpasses
+**Added after seeing results, sensitivity analysis.** Not part of the declared
+H3 test, not in the v2 Holm family; p values unadjusted. `vs_zscore` =
+gap(rolling z-score) minus gap(detector); positive favours the detector."""),
+        cell("code", """s = out["stage7_detector_discard_same_rows"]
+s[(s.evaluation == "USCRN_cv") & (s.scope == "all settings")].round(4)"""),
+        cell("markdown", "## Drought-alert flips per variant"),
+        cell("code", "metrics"),
+        cell("markdown", "## Subgroups: EXPLORATORY (not part of the formal hypotheses)"),
+        cell("code", "sub[\"stage7_subgroups_tests\"].round(4)"),
+    ])
+
+
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1:          # generate selected notebooks only, e.g. "nb08"

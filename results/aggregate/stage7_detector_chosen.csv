@@ -1,0 +1,12 @@
+evaluation,fold,selected_detector
+OZNET_cv,0,rfc
+OZNET_cv,1,gbc
+OZNET_cv,2,gbc
+OZNET_cv,3,rfc
+OZNET_cv,4,gbc
+OZNET_transfer,0,rfc
+USCRN_cv,0,rfc
+USCRN_cv,1,rfc
+USCRN_cv,2,rfc
+USCRN_cv,3,rfc
+USCRN_cv,4,rfc
