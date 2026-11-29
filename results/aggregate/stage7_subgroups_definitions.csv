@@ -1,0 +1,5 @@
+factor,definition,label
+ndvi_tercile,per station: terciles of that station's NDVI,EXPLORATORY (not part of the formal hypotheses)
+rain,precipitation sum over the 3 days before the acquisition date above the 75th percentile of that sum over the training stations of the same fold (wet) versus the rest,EXPLORATORY (not part of the formal hypotheses)
+sm_state,observed soil moisture above versus below the station median,EXPLORATORY (not part of the formal hypotheses)
+season,"month terciles (January to April, May to August, September to December); no growing-season field exists in the data",EXPLORATORY (not part of the formal hypotheses)

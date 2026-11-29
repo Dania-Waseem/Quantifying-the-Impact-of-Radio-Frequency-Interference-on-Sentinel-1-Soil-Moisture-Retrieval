@@ -53,7 +53,10 @@ def add_covariates(rows: pd.DataFrame) -> pd.DataFrame:
         x = m_all[m_all["station_id"].isin(set(tr["station_id"]))]["p3"].dropna()
         thr[(ev, k)] = float(x.quantile(0.75))
     r["rain_threshold_mm"] = [thr[(e, k)] for e, k in zip(r["evaluation"], r["fold"])]
-    r["rain"] = np.where(r["p3"] > r["rain_threshold_mm"], "wet (after rain)", "rest")
+    # Overpasses without precipitation (stations with no ERA5-Land series)
+    # get no rain label and are left out of the rain subgroup only.
+    r["rain"] = np.where(r["p3"].isna(), None,
+                         np.where(r["p3"] > r["rain_threshold_mm"], "wet (after rain)", "rest"))
     return r
 
 
@@ -85,7 +88,7 @@ def subgroup_metrics(r: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         for (ev, sc), g_idx in r.groupby(["evaluation", "scenario"]).groups.items():
             gi = np.asarray(r.index.get_indexer(g_idx))
             for factor in FACTORS:
-                for level in sorted(r.loc[g_idx, factor].unique()):
+                for level in sorted(r.loc[g_idx, factor].dropna().unique()):
                     sel = gi[(r[factor].to_numpy()[gi] == level)]
                     codes, labels = pd.factorize(r["station_id"].to_numpy()[sel])
                     ns = len(labels)
