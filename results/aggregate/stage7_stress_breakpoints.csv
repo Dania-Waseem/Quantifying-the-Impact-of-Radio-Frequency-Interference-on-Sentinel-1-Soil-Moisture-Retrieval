@@ -1,0 +1,625 @@
+evaluation,feature_set,model,extent_pct,p_c,threshold_D_rel,breakpoint,ci_low,ci_high,share_resamples_reached,max_D_rel,n_stations,label
+OZNET_cv,F2,hgb,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0,-0.0073011502385286415,12,sensitivity
+OZNET_cv,F2,hgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,-0.0073011502385286415,12,sensitivity
+OZNET_cv,F2,hgb,90,0.5,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0106,-0.010873176165710645,12,sensitivity
+OZNET_cv,F2,hgb,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,-0.010873176165710645,12,sensitivity
+OZNET_cv,F2,hgb,95,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0006,-0.003548221824204732,12,sensitivity
+OZNET_cv,F2,hgb,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,-0.003548221824204732,12,sensitivity
+OZNET_cv,F2,hgb,95,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.0388,-0.006266897625578863,12,sensitivity
+OZNET_cv,F2,hgb,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0008,-0.006266897625578863,12,sensitivity
+OZNET_cv,F2,hgb,99,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0002,-0.001299839156440959,12,sensitivity
+OZNET_cv,F2,hgb,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,-0.001299839156440959,12,sensitivity
+OZNET_cv,F2,hgb,99,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.0484,-0.004622409976027504,12,sensitivity
+OZNET_cv,F2,hgb,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.002,-0.004622409976027504,12,sensitivity
+OZNET_cv,F2,hgb,100,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0014,-0.0018889982430204048,12,sensitivity
+OZNET_cv,F2,hgb,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,-0.0018889982430204048,12,sensitivity
+OZNET_cv,F2,hgb,100,0.5,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0232,-0.009102316083864342,12,sensitivity
+OZNET_cv,F2,hgb,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,-0.009102316083864342,12,sensitivity
+OZNET_cv,F2,rf,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0,-0.0018974598689122525,12,sensitivity
+OZNET_cv,F2,rf,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,-0.0018974598689122525,12,sensitivity
+OZNET_cv,F2,rf,90,0.5,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0098,-0.0024110764685277707,12,sensitivity
+OZNET_cv,F2,rf,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,-0.0024110764685277707,12,sensitivity
+OZNET_cv,F2,rf,95,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.0017603707322989492,12,sensitivity
+OZNET_cv,F2,rf,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.0017603707322989492,12,sensitivity
+OZNET_cv,F2,rf,95,0.5,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0244,-0.00040413208207509344,12,sensitivity
+OZNET_cv,F2,rf,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,-0.00040413208207509344,12,sensitivity
+OZNET_cv,F2,rf,99,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0004,0.0016725183668755356,12,sensitivity
+OZNET_cv,F2,rf,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.0016725183668755356,12,sensitivity
+OZNET_cv,F2,rf,99,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.0342,0.0032654367084600264,12,sensitivity
+OZNET_cv,F2,rf,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0002,0.0032654367084600264,12,sensitivity
+OZNET_cv,F2,rf,100,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.0005876989341979487,12,sensitivity
+OZNET_cv,F2,rf,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.0005876989341979487,12,sensitivity
+OZNET_cv,F2,rf,100,0.5,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0228,0.0008146453699279364,12,sensitivity
+OZNET_cv,F2,rf,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.0008146453699279364,12,sensitivity
+OZNET_cv,F2,rf_grid,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0006,0.003674756004091963,12,sensitivity
+OZNET_cv,F2,rf_grid,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.003674756004091963,12,sensitivity
+OZNET_cv,F2,rf_grid,90,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.0254,0.008255799320394238,12,sensitivity
+OZNET_cv,F2,rf_grid,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.008255799320394238,12,sensitivity
+OZNET_cv,F2,rf_grid,95,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0002,0.006149616750343027,12,sensitivity
+OZNET_cv,F2,rf_grid,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.006149616750343027,12,sensitivity
+OZNET_cv,F2,rf_grid,95,0.5,0.05,not reached (above P100),P95,not reached (above P100),0.05,0.012713658236536808,12,sensitivity
+OZNET_cv,F2,rf_grid,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0002,0.012713658236536808,12,sensitivity
+OZNET_cv,F2,rf_grid,99,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0014,0.006040389017752993,12,sensitivity
+OZNET_cv,F2,rf_grid,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.006040389017752993,12,sensitivity
+OZNET_cv,F2,rf_grid,99,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.0554,0.012093178638718888,12,sensitivity
+OZNET_cv,F2,rf_grid,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0004,0.012093178638718888,12,sensitivity
+OZNET_cv,F2,rf_grid,100,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.005893851877868186,12,sensitivity
+OZNET_cv,F2,rf_grid,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.005893851877868186,12,sensitivity
+OZNET_cv,F2,rf_grid,100,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.0458,0.012127145123839925,12,sensitivity
+OZNET_cv,F2,rf_grid,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.012127145123839925,12,sensitivity
+OZNET_cv,F2,xgb,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0008,-0.005930608009626463,12,sensitivity
+OZNET_cv,F2,xgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,-0.005930608009626463,12,sensitivity
+OZNET_cv,F2,xgb,90,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.0272,-0.00969148777377568,12,sensitivity
+OZNET_cv,F2,xgb,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0006,-0.00969148777377568,12,sensitivity
+OZNET_cv,F2,xgb,95,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0138,-2.17351594679585e-06,12,sensitivity
+OZNET_cv,F2,xgb,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,-2.17351594679585e-06,12,sensitivity
+OZNET_cv,F2,xgb,95,0.5,0.05,not reached (above P100),P95,not reached (above P100),0.1036,-0.002124310333356683,12,sensitivity
+OZNET_cv,F2,xgb,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0138,-0.002124310333356683,12,sensitivity
+OZNET_cv,F2,xgb,99,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.012,-0.00029166055474631156,12,sensitivity
+OZNET_cv,F2,xgb,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,-0.00029166055474631156,12,sensitivity
+OZNET_cv,F2,xgb,99,0.5,0.05,not reached (above P100),P95,not reached (above P100),0.1448,0.007206837323089595,12,sensitivity
+OZNET_cv,F2,xgb,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.021,0.007206837323089595,12,sensitivity
+OZNET_cv,F2,xgb,100,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0202,0.0049687340769711315,12,sensitivity
+OZNET_cv,F2,xgb,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.0049687340769711315,12,sensitivity
+OZNET_cv,F2,xgb,100,0.5,0.05,not reached (above P100),P95,not reached (above P100),0.0986,0.0011627261341641743,12,sensitivity
+OZNET_cv,F2,xgb,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.011,0.0011627261341641743,12,sensitivity
+OZNET_cv,F3,hgb,90,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.0436,0.028213100055986238,12,sensitivity
+OZNET_cv,F3,hgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.028213100055986238,12,sensitivity
+OZNET_cv,F3,hgb,90,0.5,0.05,not reached (above P100),P95,not reached (above P100),0.205,0.03347797165096293,12,sensitivity
+OZNET_cv,F3,hgb,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.003,0.03347797165096293,12,sensitivity
+OZNET_cv,F3,hgb,95,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.5298,0.04970205117340628,12,sensitivity
+OZNET_cv,F3,hgb,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0066,0.04970205117340628,12,sensitivity
+OZNET_cv,F3,hgb,95,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.4732,0.04751947241824398,12,sensitivity
+OZNET_cv,F3,hgb,95,0.5,0.1,not reached (above P100),P99,not reached (above P100),0.0396,0.04751947241824398,12,sensitivity
+OZNET_cv,F3,hgb,99,0.25,0.05,P100,P90,not reached (above P100),0.5246,0.05098406510197563,12,sensitivity
+OZNET_cv,F3,hgb,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0054,0.05098406510197563,12,sensitivity
+OZNET_cv,F3,hgb,99,0.5,0.05,P99,P90,not reached (above P100),0.575,0.052468111589357165,12,sensitivity
+OZNET_cv,F3,hgb,99,0.5,0.1,not reached (above P100),P99,not reached (above P100),0.0634,0.052468111589357165,12,sensitivity
+OZNET_cv,F3,hgb,100,0.25,0.05,P99,P90,not reached (above P100),0.853,0.06260583490465983,12,sensitivity
+OZNET_cv,F3,hgb,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0204,0.06260583490465983,12,sensitivity
+OZNET_cv,F3,hgb,100,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.4836,0.04765902549183632,12,sensitivity
+OZNET_cv,F3,hgb,100,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.0428,0.04765902549183632,12,sensitivity
+OZNET_cv,F3,rf,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0024,0.017779170759925942,12,sensitivity
+OZNET_cv,F3,rf,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.017779170759925942,12,sensitivity
+OZNET_cv,F3,rf,90,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.1062,0.027522251333129105,12,sensitivity
+OZNET_cv,F3,rf,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0004,0.027522251333129105,12,sensitivity
+OZNET_cv,F3,rf,95,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.1364,0.03269279300212238,12,sensitivity
+OZNET_cv,F3,rf,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03269279300212238,12,sensitivity
+OZNET_cv,F3,rf,95,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.448,0.04789508775830062,12,sensitivity
+OZNET_cv,F3,rf,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0196,0.04789508775830062,12,sensitivity
+OZNET_cv,F3,rf,99,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.1514,0.035299074728950566,12,sensitivity
+OZNET_cv,F3,rf,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0002,0.035299074728950566,12,sensitivity
+OZNET_cv,F3,rf,99,0.5,0.05,P99,P90,not reached (above P100),0.5988,0.054728573661013115,12,sensitivity
+OZNET_cv,F3,rf,99,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.0252,0.054728573661013115,12,sensitivity
+OZNET_cv,F3,rf,100,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.2886,0.04168861512849194,12,sensitivity
+OZNET_cv,F3,rf,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0002,0.04168861512849194,12,sensitivity
+OZNET_cv,F3,rf,100,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.4834,0.049230662743908436,12,sensitivity
+OZNET_cv,F3,rf,100,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.0264,0.049230662743908436,12,sensitivity
+OZNET_cv,F3,rf_grid,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0044,0.017042007625332554,12,sensitivity
+OZNET_cv,F3,rf_grid,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.017042007625332554,12,sensitivity
+OZNET_cv,F3,rf_grid,90,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.0694,0.02548301233749206,12,sensitivity
+OZNET_cv,F3,rf_grid,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0002,0.02548301233749206,12,sensitivity
+OZNET_cv,F3,rf_grid,95,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.1238,0.031479101975980424,12,sensitivity
+OZNET_cv,F3,rf_grid,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.031479101975980424,12,sensitivity
+OZNET_cv,F3,rf_grid,95,0.5,0.05,P100,P90,not reached (above P100),0.502,0.050602947730722644,12,sensitivity
+OZNET_cv,F3,rf_grid,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0212,0.050602947730722644,12,sensitivity
+OZNET_cv,F3,rf_grid,99,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.123,0.03373054257637088,12,sensitivity
+OZNET_cv,F3,rf_grid,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03373054257637088,12,sensitivity
+OZNET_cv,F3,rf_grid,99,0.5,0.05,P99,P90,not reached (above P100),0.6172,0.0553674374767269,12,sensitivity
+OZNET_cv,F3,rf_grid,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0244,0.0553674374767269,12,sensitivity
+OZNET_cv,F3,rf_grid,100,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.2888,0.04113614626250189,12,sensitivity
+OZNET_cv,F3,rf_grid,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0008,0.04113614626250189,12,sensitivity
+OZNET_cv,F3,rf_grid,100,0.5,0.05,P100,P90,not reached (above P100),0.5328,0.0515200023601425,12,sensitivity
+OZNET_cv,F3,rf_grid,100,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.0298,0.0515200023601425,12,sensitivity
+OZNET_cv,F3,xgb,90,0.25,0.05,not reached (above P100),P100,not reached (above P100),0.025,0.022279420481489575,12,sensitivity
+OZNET_cv,F3,xgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.022279420481489575,12,sensitivity
+OZNET_cv,F3,xgb,90,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.0532,0.020970252936275136,12,sensitivity
+OZNET_cv,F3,xgb,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.020970252936275136,12,sensitivity
+OZNET_cv,F3,xgb,95,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.274,0.040039069984118957,12,sensitivity
+OZNET_cv,F3,xgb,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.003,0.040039069984118957,12,sensitivity
+OZNET_cv,F3,xgb,95,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.4056,0.04528696476366006,12,sensitivity
+OZNET_cv,F3,xgb,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0122,0.04528696476366006,12,sensitivity
+OZNET_cv,F3,xgb,99,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.3096,0.04153436759832144,12,sensitivity
+OZNET_cv,F3,xgb,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.005,0.04153436759832144,12,sensitivity
+OZNET_cv,F3,xgb,99,0.5,0.05,P99,P90,not reached (above P100),0.517,0.05115574395324523,12,sensitivity
+OZNET_cv,F3,xgb,99,0.5,0.1,not reached (above P100),P99,not reached (above P100),0.0292,0.05115574395324523,12,sensitivity
+OZNET_cv,F3,xgb,100,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.4508,0.04703138894183685,12,sensitivity
+OZNET_cv,F3,xgb,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0042,0.04703138894183685,12,sensitivity
+OZNET_cv,F3,xgb,100,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.4304,0.04602163115754287,12,sensitivity
+OZNET_cv,F3,xgb,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0154,0.04602163115754287,12,sensitivity
+OZNET_cv,F4,hgb,90,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.23,0.035418057409769804,12,sensitivity
+OZNET_cv,F4,hgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0006,0.035418057409769804,12,sensitivity
+OZNET_cv,F4,hgb,90,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.2752,0.03159169378245232,12,sensitivity
+OZNET_cv,F4,hgb,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0194,0.03159169378245232,12,sensitivity
+OZNET_cv,F4,hgb,95,0.25,0.05,P99,P90,not reached (above P100),0.6212,0.056596632567541244,12,sensitivity
+OZNET_cv,F4,hgb,95,0.25,0.1,not reached (above P100),P99,not reached (above P100),0.0662,0.056596632567541244,12,sensitivity
+OZNET_cv,F4,hgb,95,0.5,0.05,P100,P90,not reached (above P100),0.5288,0.05138197306752475,12,sensitivity
+OZNET_cv,F4,hgb,95,0.5,0.1,not reached (above P100),P99,not reached (above P100),0.1152,0.05138197306752475,12,sensitivity
+OZNET_cv,F4,hgb,99,0.25,0.05,P100,P90,not reached (above P100),0.5574,0.0525117344376532,12,sensitivity
+OZNET_cv,F4,hgb,99,0.25,0.1,not reached (above P100),P99,not reached (above P100),0.0358,0.0525117344376532,12,sensitivity
+OZNET_cv,F4,hgb,99,0.5,0.05,P99,P90,not reached (above P100),0.5404,0.05300774082104629,12,sensitivity
+OZNET_cv,F4,hgb,99,0.5,0.1,not reached (above P100),P95,not reached (above P100),0.106,0.05300774082104629,12,sensitivity
+OZNET_cv,F4,hgb,100,0.25,0.05,P99,P90,not reached (above P100),0.6614,0.05876620998230419,12,sensitivity
+OZNET_cv,F4,hgb,100,0.25,0.1,not reached (above P100),P99,not reached (above P100),0.0778,0.05876620998230419,12,sensitivity
+OZNET_cv,F4,hgb,100,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.4972,0.04942152519885731,12,sensitivity
+OZNET_cv,F4,hgb,100,0.5,0.1,not reached (above P100),P99,not reached (above P100),0.0966,0.04942152519885731,12,sensitivity
+OZNET_cv,F4,rf,90,0.25,0.05,not reached (above P100),P100,not reached (above P100),0.0438,0.023212560495172993,12,sensitivity
+OZNET_cv,F4,rf,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.023212560495172993,12,sensitivity
+OZNET_cv,F4,rf,90,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.1932,0.030541158627130405,12,sensitivity
+OZNET_cv,F4,rf,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0054,0.030541158627130405,12,sensitivity
+OZNET_cv,F4,rf,95,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.302,0.03990079722119382,12,sensitivity
+OZNET_cv,F4,rf,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.004,0.03990079722119382,12,sensitivity
+OZNET_cv,F4,rf,95,0.5,0.05,P100,P90,not reached (above P100),0.5544,0.054831394648386066,12,sensitivity
+OZNET_cv,F4,rf,95,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.0848,0.054831394648386066,12,sensitivity
+OZNET_cv,F4,rf,99,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.222,0.03654400119567628,12,sensitivity
+OZNET_cv,F4,rf,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0022,0.03654400119567628,12,sensitivity
+OZNET_cv,F4,rf,99,0.5,0.05,P99,P90,not reached (above P100),0.585,0.05579894204180667,12,sensitivity
+OZNET_cv,F4,rf,99,0.5,0.1,not reached (above P100),P99,not reached (above P100),0.0748,0.05579894204180667,12,sensitivity
+OZNET_cv,F4,rf,100,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.3164,0.04113346263492098,12,sensitivity
+OZNET_cv,F4,rf,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.006,0.04113346263492098,12,sensitivity
+OZNET_cv,F4,rf,100,0.5,0.05,P100,P90,not reached (above P100),0.5456,0.05381943474162647,12,sensitivity
+OZNET_cv,F4,rf,100,0.5,0.1,not reached (above P100),P99,not reached (above P100),0.0888,0.05381943474162647,12,sensitivity
+OZNET_cv,F4,rf_grid,90,0.25,0.05,not reached (above P100),P100,not reached (above P100),0.0442,0.027141713753547122,12,sensitivity
+OZNET_cv,F4,rf_grid,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.027141713753547122,12,sensitivity
+OZNET_cv,F4,rf_grid,90,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.2378,0.034937198858308025,12,sensitivity
+OZNET_cv,F4,rf_grid,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.004,0.034937198858308025,12,sensitivity
+OZNET_cv,F4,rf_grid,95,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.3868,0.04433336948989314,12,sensitivity
+OZNET_cv,F4,rf_grid,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.003,0.04433336948989314,12,sensitivity
+OZNET_cv,F4,rf_grid,95,0.5,0.05,P100,P90,not reached (above P100),0.642,0.05843651850502342,12,sensitivity
+OZNET_cv,F4,rf_grid,95,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.083,0.05843651850502342,12,sensitivity
+OZNET_cv,F4,rf_grid,99,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.2996,0.04156387364044386,12,sensitivity
+OZNET_cv,F4,rf_grid,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0014,0.04156387364044386,12,sensitivity
+OZNET_cv,F4,rf_grid,99,0.5,0.05,P99,P90,not reached (above P100),0.7048,0.060335341759189295,12,sensitivity
+OZNET_cv,F4,rf_grid,99,0.5,0.1,not reached (above P100),P99,not reached (above P100),0.0734,0.060335341759189295,12,sensitivity
+OZNET_cv,F4,rf_grid,100,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.4022,0.0452953317543798,12,sensitivity
+OZNET_cv,F4,rf_grid,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0046,0.0452953317543798,12,sensitivity
+OZNET_cv,F4,rf_grid,100,0.5,0.05,P99,P90,not reached (above P100),0.6398,0.05799674392332741,12,sensitivity
+OZNET_cv,F4,rf_grid,100,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.0854,0.05799674392332741,12,sensitivity
+OZNET_cv,F4,xgb,90,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.3578,0.04267106801775449,12,sensitivity
+OZNET_cv,F4,xgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0056,0.04267106801775449,12,sensitivity
+OZNET_cv,F4,xgb,90,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.44,0.0452804405202998,12,sensitivity
+OZNET_cv,F4,xgb,90,0.5,0.1,not reached (above P100),P99,not reached (above P100),0.0514,0.0452804405202998,12,sensitivity
+OZNET_cv,F4,xgb,95,0.25,0.05,P99,P90,not reached (above P100),0.8184,0.07332398116439887,12,sensitivity
+OZNET_cv,F4,xgb,95,0.25,0.1,not reached (above P100),P99,not reached (above P100),0.1852,0.07332398116439887,12,sensitivity
+OZNET_cv,F4,xgb,95,0.5,0.05,P95,P90,not reached (above P100),0.8266,0.0828803418230702,12,sensitivity
+OZNET_cv,F4,xgb,95,0.5,0.1,not reached (above P100),P95,not reached (above P100),0.3274,0.0828803418230702,12,sensitivity
+OZNET_cv,F4,xgb,99,0.25,0.05,P95,P90,not reached (above P100),0.7012,0.06177639679317358,12,sensitivity
+OZNET_cv,F4,xgb,99,0.25,0.1,not reached (above P100),P99,not reached (above P100),0.099,0.06177639679317358,12,sensitivity
+OZNET_cv,F4,xgb,99,0.5,0.05,P95,P90,not reached (above P100),0.864,0.08421052531433063,12,sensitivity
+OZNET_cv,F4,xgb,99,0.5,0.1,not reached (above P100),P95,not reached (above P100),0.3346,0.08421052531433063,12,sensitivity
+OZNET_cv,F4,xgb,100,0.25,0.05,P99,P90,not reached (above P100),0.7892,0.06994234120386444,12,sensitivity
+OZNET_cv,F4,xgb,100,0.25,0.1,not reached (above P100),P99,not reached (above P100),0.1608,0.06994234120386444,12,sensitivity
+OZNET_cv,F4,xgb,100,0.5,0.05,P95,P90,not reached (above P100),0.8082,0.07915778323180113,12,sensitivity
+OZNET_cv,F4,xgb,100,0.5,0.1,not reached (above P100),P95,not reached (above P100),0.3082,0.07915778323180113,12,sensitivity
+OZNET_cv,VV,cd,90,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.3236,0.04465851500515312,12,sensitivity
+OZNET_cv,VV,cd,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.04465851500515312,12,sensitivity
+OZNET_cv,VV,cd,90,0.5,0.05,P99,P95,not reached (above P100),0.7634,0.05937968343077857,12,sensitivity
+OZNET_cv,VV,cd,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.007,0.05937968343077857,12,sensitivity
+OZNET_cv,VV,cd,95,0.25,0.05,P95,P90,P99,0.9906,0.08488674043762527,12,sensitivity
+OZNET_cv,VV,cd,95,0.25,0.1,not reached (above P100),P95,not reached (above P100),0.2586,0.08488674043762527,12,sensitivity
+OZNET_cv,VV,cd,95,0.5,0.05,P90,P90,P99,0.9968,0.0967746445601224,12,sensitivity
+OZNET_cv,VV,cd,95,0.5,0.1,not reached (above P100),P95,not reached (above P100),0.479,0.0967746445601224,12,sensitivity
+OZNET_cv,VV,cd,99,0.25,0.05,P95,P90,not reached (above P100),0.9734,0.0825522400406621,12,sensitivity
+OZNET_cv,VV,cd,99,0.25,0.1,not reached (above P100),P95,not reached (above P100),0.2116,0.0825522400406621,12,sensitivity
+OZNET_cv,VV,cd,99,0.5,0.05,P95,P90,P99,0.9932,0.09942703411313468,12,sensitivity
+OZNET_cv,VV,cd,99,0.5,0.1,not reached (above P100),P95,not reached (above P100),0.5092,0.09942703411313468,12,sensitivity
+OZNET_cv,VV,cd,100,0.25,0.05,P95,P90,P100,0.9834,0.08334386751001435,12,sensitivity
+OZNET_cv,VV,cd,100,0.25,0.1,not reached (above P100),P95,not reached (above P100),0.2178,0.08334386751001435,12,sensitivity
+OZNET_cv,VV,cd,100,0.5,0.05,P90,P90,P99,0.9964,0.09919425449726306,12,sensitivity
+OZNET_cv,VV,cd,100,0.5,0.1,not reached (above P100),P95,not reached (above P100),0.5176,0.09919425449726306,12,sensitivity
+OZNET_transfer,F2,hgb,90,0.25,0.05,P90,P90,P95,1.0,0.10195963067886822,12,sensitivity
+OZNET_transfer,F2,hgb,90,0.25,0.1,P100,P99,not reached (above P100),0.5752,0.10195963067886822,12,sensitivity
+OZNET_transfer,F2,hgb,90,0.5,0.05,P90,P90,P90,1.0,0.2057881054052681,12,sensitivity
+OZNET_transfer,F2,hgb,90,0.5,0.1,P90,P90,P95,1.0,0.2057881054052681,12,sensitivity
+OZNET_transfer,F2,hgb,95,0.25,0.05,P90,P90,P90,1.0,0.147066297070976,12,sensitivity
+OZNET_transfer,F2,hgb,95,0.25,0.1,P95,P90,P99,0.9998,0.147066297070976,12,sensitivity
+OZNET_transfer,F2,hgb,95,0.5,0.05,P90,P90,P90,1.0,0.2766741135410822,12,sensitivity
+OZNET_transfer,F2,hgb,95,0.5,0.1,P90,P90,P90,1.0,0.2766741135410822,12,sensitivity
+OZNET_transfer,F2,hgb,99,0.25,0.05,P90,P90,P90,1.0,0.14186722069484392,12,sensitivity
+OZNET_transfer,F2,hgb,99,0.25,0.1,P95,P90,P99,0.9998,0.14186722069484392,12,sensitivity
+OZNET_transfer,F2,hgb,99,0.5,0.05,P90,P90,P90,1.0,0.27284311837825925,12,sensitivity
+OZNET_transfer,F2,hgb,99,0.5,0.1,P90,P90,P90,1.0,0.27284311837825925,12,sensitivity
+OZNET_transfer,F2,hgb,100,0.25,0.05,P90,P90,P90,1.0,0.14653800839783807,12,sensitivity
+OZNET_transfer,F2,hgb,100,0.25,0.1,P95,P90,P99,1.0,0.14653800839783807,12,sensitivity
+OZNET_transfer,F2,hgb,100,0.5,0.05,P90,P90,P90,1.0,0.2868196191793343,12,sensitivity
+OZNET_transfer,F2,hgb,100,0.5,0.1,P90,P90,P90,1.0,0.2868196191793343,12,sensitivity
+OZNET_transfer,F2,rf,90,0.25,0.05,P95,P90,P99,1.0,0.08682460522358101,12,sensitivity
+OZNET_transfer,F2,rf,90,0.25,0.1,not reached (above P100),P99,not reached (above P100),0.177,0.08682460522358101,12,sensitivity
+OZNET_transfer,F2,rf,90,0.5,0.05,P90,P90,P90,1.0,0.1742361710114575,12,sensitivity
+OZNET_transfer,F2,rf,90,0.5,0.1,P95,P90,P99,1.0,0.1742361710114575,12,sensitivity
+OZNET_transfer,F2,rf,95,0.25,0.05,P90,P90,P90,1.0,0.12441051308419684,12,sensitivity
+OZNET_transfer,F2,rf,95,0.25,0.1,P95,P90,not reached (above P100),0.9514,0.12441051308419684,12,sensitivity
+OZNET_transfer,F2,rf,95,0.5,0.05,P90,P90,P90,1.0,0.23715323861536985,12,sensitivity
+OZNET_transfer,F2,rf,95,0.5,0.1,P90,P90,P90,1.0,0.23715323861536985,12,sensitivity
+OZNET_transfer,F2,rf,99,0.25,0.05,P90,P90,P90,1.0,0.12000336406184835,12,sensitivity
+OZNET_transfer,F2,rf,99,0.25,0.1,P95,P90,not reached (above P100),0.9366,0.12000336406184835,12,sensitivity
+OZNET_transfer,F2,rf,99,0.5,0.05,P90,P90,P90,1.0,0.2328392825130788,12,sensitivity
+OZNET_transfer,F2,rf,99,0.5,0.1,P90,P90,P90,1.0,0.2328392825130788,12,sensitivity
+OZNET_transfer,F2,rf,100,0.25,0.05,P90,P90,P90,1.0,0.1258120806106829,12,sensitivity
+OZNET_transfer,F2,rf,100,0.25,0.1,P99,P90,not reached (above P100),0.9596,0.1258120806106829,12,sensitivity
+OZNET_transfer,F2,rf,100,0.5,0.05,P90,P90,P90,1.0,0.24429067345263422,12,sensitivity
+OZNET_transfer,F2,rf,100,0.5,0.1,P90,P90,P90,1.0,0.24429067345263422,12,sensitivity
+OZNET_transfer,F2,rf_grid,90,0.25,0.05,P95,P90,P99,0.9998,0.08172880961629034,12,sensitivity
+OZNET_transfer,F2,rf_grid,90,0.25,0.1,not reached (above P100),P99,not reached (above P100),0.0912,0.08172880961629034,12,sensitivity
+OZNET_transfer,F2,rf_grid,90,0.5,0.05,P90,P90,P90,1.0,0.16478732167907045,12,sensitivity
+OZNET_transfer,F2,rf_grid,90,0.5,0.1,P95,P90,P99,0.9994,0.16478732167907045,12,sensitivity
+OZNET_transfer,F2,rf_grid,95,0.25,0.05,P90,P90,P90,1.0,0.12076732922271549,12,sensitivity
+OZNET_transfer,F2,rf_grid,95,0.25,0.1,P99,P90,not reached (above P100),0.9328,0.12076732922271549,12,sensitivity
+OZNET_transfer,F2,rf_grid,95,0.5,0.05,P90,P90,P90,1.0,0.22954189828200558,12,sensitivity
+OZNET_transfer,F2,rf_grid,95,0.5,0.1,P90,P90,P95,1.0,0.22954189828200558,12,sensitivity
+OZNET_transfer,F2,rf_grid,99,0.25,0.05,P90,P90,P90,1.0,0.1159048797538755,12,sensitivity
+OZNET_transfer,F2,rf_grid,99,0.25,0.1,P99,P90,not reached (above P100),0.8974,0.1159048797538755,12,sensitivity
+OZNET_transfer,F2,rf_grid,99,0.5,0.05,P90,P90,P90,1.0,0.22525677790442622,12,sensitivity
+OZNET_transfer,F2,rf_grid,99,0.5,0.1,P90,P90,P90,1.0,0.22525677790442622,12,sensitivity
+OZNET_transfer,F2,rf_grid,100,0.25,0.05,P90,P90,P90,1.0,0.12137766113494532,12,sensitivity
+OZNET_transfer,F2,rf_grid,100,0.25,0.1,P99,P90,not reached (above P100),0.9306,0.12137766113494532,12,sensitivity
+OZNET_transfer,F2,rf_grid,100,0.5,0.05,P90,P90,P90,1.0,0.23799354281542048,12,sensitivity
+OZNET_transfer,F2,rf_grid,100,0.5,0.1,P90,P90,P90,1.0,0.23799354281542048,12,sensitivity
+OZNET_transfer,F2,xgb,90,0.25,0.05,P95,P90,P99,1.0,0.08281338688835743,12,sensitivity
+OZNET_transfer,F2,xgb,90,0.25,0.1,not reached (above P100),P99,not reached (above P100),0.0404,0.08281338688835743,12,sensitivity
+OZNET_transfer,F2,xgb,90,0.5,0.05,P90,P90,P90,1.0,0.16875923230868445,12,sensitivity
+OZNET_transfer,F2,xgb,90,0.5,0.1,P95,P90,P95,1.0,0.16875923230868445,12,sensitivity
+OZNET_transfer,F2,xgb,95,0.25,0.05,P90,P90,P90,1.0,0.11572917214756412,12,sensitivity
+OZNET_transfer,F2,xgb,95,0.25,0.1,P99,P95,not reached (above P100),0.943,0.11572917214756412,12,sensitivity
+OZNET_transfer,F2,xgb,95,0.5,0.05,P90,P90,P90,1.0,0.2217434826297566,12,sensitivity
+OZNET_transfer,F2,xgb,95,0.5,0.1,P90,P90,P90,1.0,0.2217434826297566,12,sensitivity
+OZNET_transfer,F2,xgb,99,0.25,0.05,P90,P90,P90,1.0,0.11313369294595456,12,sensitivity
+OZNET_transfer,F2,xgb,99,0.25,0.1,P99,P95,not reached (above P100),0.9274,0.11313369294595456,12,sensitivity
+OZNET_transfer,F2,xgb,99,0.5,0.05,P90,P90,P90,1.0,0.21654286171899834,12,sensitivity
+OZNET_transfer,F2,xgb,99,0.5,0.1,P90,P90,P90,1.0,0.21654286171899834,12,sensitivity
+OZNET_transfer,F2,xgb,100,0.25,0.05,P90,P90,P90,1.0,0.11564590312146426,12,sensitivity
+OZNET_transfer,F2,xgb,100,0.25,0.1,P99,P95,not reached (above P100),0.9468,0.11564590312146426,12,sensitivity
+OZNET_transfer,F2,xgb,100,0.5,0.05,P90,P90,P90,1.0,0.22854696027747012,12,sensitivity
+OZNET_transfer,F2,xgb,100,0.5,0.1,P90,P90,P90,1.0,0.22854696027747012,12,sensitivity
+OZNET_transfer,F3,hgb,90,0.25,0.05,P100,P99,not reached (above P100),0.5156,0.05182093337298418,12,sensitivity
+OZNET_transfer,F3,hgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0022,0.05182093337298418,12,sensitivity
+OZNET_transfer,F3,hgb,90,0.5,0.05,P90,P90,not reached (above P100),0.968,0.09806403001382791,12,sensitivity
+OZNET_transfer,F3,hgb,90,0.5,0.1,not reached (above P100),P99,not reached (above P100),0.4438,0.09806403001382791,12,sensitivity
+OZNET_transfer,F3,hgb,95,0.25,0.05,P99,P90,not reached (above P100),0.8644,0.06513639338395662,12,sensitivity
+OZNET_transfer,F3,hgb,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.015,0.06513639338395662,12,sensitivity
+OZNET_transfer,F3,hgb,95,0.5,0.05,P90,P90,P100,0.9998,0.1178525481864894,12,sensitivity
+OZNET_transfer,F3,hgb,95,0.5,0.1,P100,P99,not reached (above P100),0.7272,0.1178525481864894,12,sensitivity
+OZNET_transfer,F3,hgb,99,0.25,0.05,P99,P90,not reached (above P100),0.7532,0.0617077310312311,12,sensitivity
+OZNET_transfer,F3,hgb,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0206,0.0617077310312311,12,sensitivity
+OZNET_transfer,F3,hgb,99,0.5,0.05,P90,P90,P100,0.9956,0.11716710851810466,12,sensitivity
+OZNET_transfer,F3,hgb,99,0.5,0.1,P100,P90,not reached (above P100),0.6978,0.11716710851810466,12,sensitivity
+OZNET_transfer,F3,hgb,100,0.25,0.05,P99,P90,not reached (above P100),0.834,0.06687312941576527,12,sensitivity
+OZNET_transfer,F3,hgb,100,0.25,0.1,not reached (above P100),P100,not reached (above P100),0.0484,0.06687312941576527,12,sensitivity
+OZNET_transfer,F3,hgb,100,0.5,0.05,P90,P90,P100,0.9998,0.12962382855231716,12,sensitivity
+OZNET_transfer,F3,hgb,100,0.5,0.1,P100,P90,not reached (above P100),0.8444,0.12962382855231716,12,sensitivity
+OZNET_transfer,F3,rf,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.017631413151743023,12,sensitivity
+OZNET_transfer,F3,rf,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.017631413151743023,12,sensitivity
+OZNET_transfer,F3,rf,90,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.1432,0.03722559568761576,12,sensitivity
+OZNET_transfer,F3,rf,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03722559568761576,12,sensitivity
+OZNET_transfer,F3,rf,95,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0002,0.02376276377897146,12,sensitivity
+OZNET_transfer,F3,rf,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.02376276377897146,12,sensitivity
+OZNET_transfer,F3,rf,95,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.2288,0.04243175394535535,12,sensitivity
+OZNET_transfer,F3,rf,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.04243175394535535,12,sensitivity
+OZNET_transfer,F3,rf,99,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0004,0.02068235844720972,12,sensitivity
+OZNET_transfer,F3,rf,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.02068235844720972,12,sensitivity
+OZNET_transfer,F3,rf,99,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.3438,0.04521926232302161,12,sensitivity
+OZNET_transfer,F3,rf,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.04521926232302161,12,sensitivity
+OZNET_transfer,F3,rf,100,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0008,0.023471703963153484,12,sensitivity
+OZNET_transfer,F3,rf,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.023471703963153484,12,sensitivity
+OZNET_transfer,F3,rf,100,0.5,0.05,P100,P90,not reached (above P100),0.5542,0.05128479191449288,12,sensitivity
+OZNET_transfer,F3,rf,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0002,0.05128479191449288,12,sensitivity
+OZNET_transfer,F3,rf_grid,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.011799632995262477,12,sensitivity
+OZNET_transfer,F3,rf_grid,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.011799632995262477,12,sensitivity
+OZNET_transfer,F3,rf_grid,90,0.5,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.002,0.02461817077312028,12,sensitivity
+OZNET_transfer,F3,rf_grid,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.02461817077312028,12,sensitivity
+OZNET_transfer,F3,rf_grid,95,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.017212498772587417,12,sensitivity
+OZNET_transfer,F3,rf_grid,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.017212498772587417,12,sensitivity
+OZNET_transfer,F3,rf_grid,95,0.5,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.004,0.02858030095555495,12,sensitivity
+OZNET_transfer,F3,rf_grid,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.02858030095555495,12,sensitivity
+OZNET_transfer,F3,rf_grid,99,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.01463743274541236,12,sensitivity
+OZNET_transfer,F3,rf_grid,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.01463743274541236,12,sensitivity
+OZNET_transfer,F3,rf_grid,99,0.5,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0096,0.029908448344881697,12,sensitivity
+OZNET_transfer,F3,rf_grid,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.029908448344881697,12,sensitivity
+OZNET_transfer,F3,rf_grid,100,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.0163711904196994,12,sensitivity
+OZNET_transfer,F3,rf_grid,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.0163711904196994,12,sensitivity
+OZNET_transfer,F3,rf_grid,100,0.5,0.05,not reached (above P100),P100,not reached (above P100),0.0432,0.03553855393518631,12,sensitivity
+OZNET_transfer,F3,rf_grid,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03553855393518631,12,sensitivity
+OZNET_transfer,F3,xgb,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0204,0.020701839365624246,12,sensitivity
+OZNET_transfer,F3,xgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.020701839365624246,12,sensitivity
+OZNET_transfer,F3,xgb,90,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.4312,0.04587445975510055,12,sensitivity
+OZNET_transfer,F3,xgb,90,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.0412,0.04587445975510055,12,sensitivity
+OZNET_transfer,F3,xgb,95,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.0746,0.02691157466609428,12,sensitivity
+OZNET_transfer,F3,xgb,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.02691157466609428,12,sensitivity
+OZNET_transfer,F3,xgb,95,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.3636,0.0416512021836854,12,sensitivity
+OZNET_transfer,F3,xgb,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0178,0.0416512021836854,12,sensitivity
+OZNET_transfer,F3,xgb,99,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.057,0.02555472217627252,12,sensitivity
+OZNET_transfer,F3,xgb,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.02555472217627252,12,sensitivity
+OZNET_transfer,F3,xgb,99,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.4082,0.04488730483465386,12,sensitivity
+OZNET_transfer,F3,xgb,99,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.0262,0.04488730483465386,12,sensitivity
+OZNET_transfer,F3,xgb,100,0.25,0.05,not reached (above P100),P90,not reached (above P100),0.0676,0.02460680668435383,12,sensitivity
+OZNET_transfer,F3,xgb,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.02460680668435383,12,sensitivity
+OZNET_transfer,F3,xgb,100,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.4572,0.04624050392773204,12,sensitivity
+OZNET_transfer,F3,xgb,100,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.0364,0.04624050392773204,12,sensitivity
+OZNET_transfer,F4,hgb,90,0.25,0.05,P100,P99,not reached (above P100),0.4698,0.05007028129064418,12,sensitivity
+OZNET_transfer,F4,hgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0002,0.05007028129064418,12,sensitivity
+OZNET_transfer,F4,hgb,90,0.5,0.05,P99,P90,not reached (above P100),0.8762,0.08008307503072148,12,sensitivity
+OZNET_transfer,F4,hgb,90,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.2194,0.08008307503072148,12,sensitivity
+OZNET_transfer,F4,hgb,95,0.25,0.05,P99,P90,not reached (above P100),0.7518,0.05929802827405322,12,sensitivity
+OZNET_transfer,F4,hgb,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0022,0.05929802827405322,12,sensitivity
+OZNET_transfer,F4,hgb,95,0.5,0.05,P90,P90,P100,0.9978,0.09630226092545471,12,sensitivity
+OZNET_transfer,F4,hgb,95,0.5,0.1,not reached (above P100),P99,not reached (above P100),0.4046,0.09630226092545471,12,sensitivity
+OZNET_transfer,F4,hgb,99,0.25,0.05,P99,P90,not reached (above P100),0.6198,0.053616794335608176,12,sensitivity
+OZNET_transfer,F4,hgb,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0016,0.053616794335608176,12,sensitivity
+OZNET_transfer,F4,hgb,99,0.5,0.05,P90,P90,not reached (above P100),0.973,0.0961713514329394,12,sensitivity
+OZNET_transfer,F4,hgb,99,0.5,0.1,not reached (above P100),P99,not reached (above P100),0.4182,0.0961713514329394,12,sensitivity
+OZNET_transfer,F4,hgb,100,0.25,0.05,P99,P90,not reached (above P100),0.7802,0.061920670062179085,12,sensitivity
+OZNET_transfer,F4,hgb,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0068,0.061920670062179085,12,sensitivity
+OZNET_transfer,F4,hgb,100,0.5,0.05,P90,P90,P100,0.9846,0.09640013813644625,12,sensitivity
+OZNET_transfer,F4,hgb,100,0.5,0.1,not reached (above P100),P90,not reached (above P100),0.4244,0.09640013813644625,12,sensitivity
+OZNET_transfer,F4,rf,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0034,0.019401200781702464,12,sensitivity
+OZNET_transfer,F4,rf,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.019401200781702464,12,sensitivity
+OZNET_transfer,F4,rf,90,0.5,0.05,not reached (above P100),P100,not reached (above P100),0.0406,0.027713997733843462,12,sensitivity
+OZNET_transfer,F4,rf,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0004,0.027713997733843462,12,sensitivity
+OZNET_transfer,F4,rf,95,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.0298,0.02550885048056665,12,sensitivity
+OZNET_transfer,F4,rf,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0002,0.02550885048056665,12,sensitivity
+OZNET_transfer,F4,rf,95,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.0912,0.030647159099944726,12,sensitivity
+OZNET_transfer,F4,rf,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0004,0.030647159099944726,12,sensitivity
+OZNET_transfer,F4,rf,99,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.021,0.022722231988521652,12,sensitivity
+OZNET_transfer,F4,rf,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0002,0.022722231988521652,12,sensitivity
+OZNET_transfer,F4,rf,99,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.228,0.03970927298564066,12,sensitivity
+OZNET_transfer,F4,rf,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0008,0.03970927298564066,12,sensitivity
+OZNET_transfer,F4,rf,100,0.25,0.05,not reached (above P100),P100,not reached (above P100),0.0352,0.023419616107849768,12,sensitivity
+OZNET_transfer,F4,rf,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0002,0.023419616107849768,12,sensitivity
+OZNET_transfer,F4,rf,100,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.2438,0.040582323566628276,12,sensitivity
+OZNET_transfer,F4,rf,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0006,0.040582323566628276,12,sensitivity
+OZNET_transfer,F4,rf_grid,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.013048421792705055,12,sensitivity
+OZNET_transfer,F4,rf_grid,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.013048421792705055,12,sensitivity
+OZNET_transfer,F4,rf_grid,90,0.5,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.001,0.017676960595503388,12,sensitivity
+OZNET_transfer,F4,rf_grid,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.017676960595503388,12,sensitivity
+OZNET_transfer,F4,rf_grid,95,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.001,0.018909121554124952,12,sensitivity
+OZNET_transfer,F4,rf_grid,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.018909121554124952,12,sensitivity
+OZNET_transfer,F4,rf_grid,95,0.5,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0036,0.021105453181474946,12,sensitivity
+OZNET_transfer,F4,rf_grid,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.021105453181474946,12,sensitivity
+OZNET_transfer,F4,rf_grid,99,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0004,0.016339190155296206,12,sensitivity
+OZNET_transfer,F4,rf_grid,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.016339190155296206,12,sensitivity
+OZNET_transfer,F4,rf_grid,99,0.5,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0068,0.02487330597100249,12,sensitivity
+OZNET_transfer,F4,rf_grid,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.02487330597100249,12,sensitivity
+OZNET_transfer,F4,rf_grid,100,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0012,0.015288423019808383,12,sensitivity
+OZNET_transfer,F4,rf_grid,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.015288423019808383,12,sensitivity
+OZNET_transfer,F4,rf_grid,100,0.5,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0174,0.027307588767861237,12,sensitivity
+OZNET_transfer,F4,rf_grid,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.027307588767861237,12,sensitivity
+OZNET_transfer,F4,xgb,90,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.3148,0.04419999274416514,12,sensitivity
+OZNET_transfer,F4,xgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.04419999274416514,12,sensitivity
+OZNET_transfer,F4,xgb,90,0.5,0.05,P90,P90,not reached (above P100),0.8244,0.07235360251867451,12,sensitivity
+OZNET_transfer,F4,xgb,90,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.1292,0.07235360251867451,12,sensitivity
+OZNET_transfer,F4,xgb,95,0.25,0.05,P99,P90,not reached (above P100),0.517,0.05048212769359068,12,sensitivity
+OZNET_transfer,F4,xgb,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0012,0.05048212769359068,12,sensitivity
+OZNET_transfer,F4,xgb,95,0.5,0.05,P90,P90,not reached (above P100),0.9534,0.08026325207724747,12,sensitivity
+OZNET_transfer,F4,xgb,95,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.159,0.08026325207724747,12,sensitivity
+OZNET_transfer,F4,xgb,99,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.2736,0.040078199350770956,12,sensitivity
+OZNET_transfer,F4,xgb,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0004,0.040078199350770956,12,sensitivity
+OZNET_transfer,F4,xgb,99,0.5,0.05,P90,P90,not reached (above P100),0.924,0.08253788089932058,12,sensitivity
+OZNET_transfer,F4,xgb,99,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.2238,0.08253788089932058,12,sensitivity
+OZNET_transfer,F4,xgb,100,0.25,0.05,not reached (above P100),P90,not reached (above P100),0.4636,0.04845048836862073,12,sensitivity
+OZNET_transfer,F4,xgb,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.001,0.04845048836862073,12,sensitivity
+OZNET_transfer,F4,xgb,100,0.5,0.05,P90,P90,not reached (above P100),0.9296,0.08087703049442298,12,sensitivity
+OZNET_transfer,F4,xgb,100,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.1938,0.08087703049442298,12,sensitivity
+OZNET_transfer,VV,cd,90,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.2848,0.04179110625827613,12,sensitivity
+OZNET_transfer,VV,cd,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0008,0.04179110625827613,12,sensitivity
+OZNET_transfer,VV,cd,90,0.5,0.05,P99,P95,not reached (above P100),0.6118,0.054595226236630955,12,sensitivity
+OZNET_transfer,VV,cd,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0182,0.054595226236630955,12,sensitivity
+OZNET_transfer,VV,cd,95,0.25,0.05,P95,P90,not reached (above P100),0.9508,0.07811590054652762,12,sensitivity
+OZNET_transfer,VV,cd,95,0.25,0.1,not reached (above P100),P95,not reached (above P100),0.1696,0.07811590054652762,12,sensitivity
+OZNET_transfer,VV,cd,95,0.5,0.05,P95,P90,P100,0.9816,0.0875321220560024,12,sensitivity
+OZNET_transfer,VV,cd,95,0.5,0.1,not reached (above P100),P95,not reached (above P100),0.3198,0.0875321220560024,12,sensitivity
+OZNET_transfer,VV,cd,99,0.25,0.05,P95,P90,not reached (above P100),0.8908,0.07168515521662878,12,sensitivity
+OZNET_transfer,VV,cd,99,0.25,0.1,not reached (above P100),P95,not reached (above P100),0.125,0.07168515521662878,12,sensitivity
+OZNET_transfer,VV,cd,99,0.5,0.05,P95,P90,P100,0.979,0.08869363281821008,12,sensitivity
+OZNET_transfer,VV,cd,99,0.5,0.1,not reached (above P100),P95,not reached (above P100),0.3442,0.08869363281821008,12,sensitivity
+OZNET_transfer,VV,cd,100,0.25,0.05,P95,P90,not reached (above P100),0.93,0.07409684886744974,12,sensitivity
+OZNET_transfer,VV,cd,100,0.25,0.1,not reached (above P100),P99,not reached (above P100),0.1402,0.07409684886744974,12,sensitivity
+OZNET_transfer,VV,cd,100,0.5,0.05,P95,P90,P99,0.997,0.10188167742683331,12,sensitivity
+OZNET_transfer,VV,cd,100,0.5,0.1,P100,P95,not reached (above P100),0.5206,0.10188167742683331,12,sensitivity
+USCRN_cv,F2,hgb,90,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.4468,0.047824457319687055,76,sensitivity
+USCRN_cv,F2,hgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0026,0.047824457319687055,76,sensitivity
+USCRN_cv,F2,hgb,90,0.5,0.05,P95,P90,not reached (above P100),0.964,0.09341165064162393,76,sensitivity
+USCRN_cv,F2,hgb,90,0.5,0.1,not reached (above P100),P95,not reached (above P100),0.4078,0.09341165064162393,76,sensitivity
+USCRN_cv,F2,hgb,95,0.25,0.05,P99,P90,not reached (above P100),0.744,0.060033927467749805,76,sensitivity
+USCRN_cv,F2,hgb,95,0.25,0.1,not reached (above P100),P100,not reached (above P100),0.0316,0.060033927467749805,76,sensitivity
+USCRN_cv,F2,hgb,95,0.5,0.05,P90,P90,P99,0.991,0.11456726509173171,76,sensitivity
+USCRN_cv,F2,hgb,95,0.5,0.1,P99,P90,not reached (above P100),0.6984,0.11456726509173171,76,sensitivity
+USCRN_cv,F2,hgb,99,0.25,0.05,P99,P90,not reached (above P100),0.7562,0.06063830851529047,76,sensitivity
+USCRN_cv,F2,hgb,99,0.25,0.1,not reached (above P100),P100,not reached (above P100),0.033,0.06063830851529047,76,sensitivity
+USCRN_cv,F2,hgb,99,0.5,0.05,P90,P90,P99,0.9932,0.11625476164744745,76,sensitivity
+USCRN_cv,F2,hgb,99,0.5,0.1,P99,P90,not reached (above P100),0.7162,0.11625476164744745,76,sensitivity
+USCRN_cv,F2,hgb,100,0.25,0.05,P99,P90,not reached (above P100),0.756,0.06066632394938173,76,sensitivity
+USCRN_cv,F2,hgb,100,0.25,0.1,not reached (above P100),P100,not reached (above P100),0.0324,0.06066632394938173,76,sensitivity
+USCRN_cv,F2,hgb,100,0.5,0.05,P90,P90,P99,0.9922,0.114845763159539,76,sensitivity
+USCRN_cv,F2,hgb,100,0.5,0.1,P99,P90,not reached (above P100),0.704,0.114845763159539,76,sensitivity
+USCRN_cv,F2,rf,90,0.25,0.05,not reached (above P100),P100,not reached (above P100),0.0308,0.026796318863853075,76,sensitivity
+USCRN_cv,F2,rf,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.026796318863853075,76,sensitivity
+USCRN_cv,F2,rf,90,0.5,0.05,P99,P90,not reached (above P100),0.5694,0.053208656733107866,76,sensitivity
+USCRN_cv,F2,rf,90,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.0272,0.053208656733107866,76,sensitivity
+USCRN_cv,F2,rf,95,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.113,0.03147817382784505,76,sensitivity
+USCRN_cv,F2,rf,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03147817382784505,76,sensitivity
+USCRN_cv,F2,rf,95,0.5,0.05,P95,P90,not reached (above P100),0.6844,0.061075999211288666,76,sensitivity
+USCRN_cv,F2,rf,95,0.5,0.1,not reached (above P100),P95,not reached (above P100),0.09,0.061075999211288666,76,sensitivity
+USCRN_cv,F2,rf,99,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.1132,0.03194822375545359,76,sensitivity
+USCRN_cv,F2,rf,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03194822375545359,76,sensitivity
+USCRN_cv,F2,rf,99,0.5,0.05,P95,P90,not reached (above P100),0.6928,0.06134210014245085,76,sensitivity
+USCRN_cv,F2,rf,99,0.5,0.1,not reached (above P100),P95,not reached (above P100),0.09,0.06134210014245085,76,sensitivity
+USCRN_cv,F2,rf,100,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.1104,0.03175051692239661,76,sensitivity
+USCRN_cv,F2,rf,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03175051692239661,76,sensitivity
+USCRN_cv,F2,rf,100,0.5,0.05,P95,P90,not reached (above P100),0.6772,0.06024809492158959,76,sensitivity
+USCRN_cv,F2,rf,100,0.5,0.1,not reached (above P100),P95,not reached (above P100),0.0872,0.06024809492158959,76,sensitivity
+USCRN_cv,F2,rf_grid,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0038,0.020941942112864327,76,sensitivity
+USCRN_cv,F2,rf_grid,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.020941942112864327,76,sensitivity
+USCRN_cv,F2,rf_grid,90,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.3348,0.041620707064141095,76,sensitivity
+USCRN_cv,F2,rf_grid,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0028,0.041620707064141095,76,sensitivity
+USCRN_cv,F2,rf_grid,95,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0212,0.024811665325381323,76,sensitivity
+USCRN_cv,F2,rf_grid,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.024811665325381323,76,sensitivity
+USCRN_cv,F2,rf_grid,95,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.4592,0.047262113081780716,76,sensitivity
+USCRN_cv,F2,rf_grid,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0132,0.047262113081780716,76,sensitivity
+USCRN_cv,F2,rf_grid,99,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0216,0.025181919309498285,76,sensitivity
+USCRN_cv,F2,rf_grid,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.025181919309498285,76,sensitivity
+USCRN_cv,F2,rf_grid,99,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.4734,0.04803358476775098,76,sensitivity
+USCRN_cv,F2,rf_grid,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0144,0.04803358476775098,76,sensitivity
+USCRN_cv,F2,rf_grid,100,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0204,0.02486299679207948,76,sensitivity
+USCRN_cv,F2,rf_grid,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.02486299679207948,76,sensitivity
+USCRN_cv,F2,rf_grid,100,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.459,0.04707093816213675,76,sensitivity
+USCRN_cv,F2,rf_grid,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.013,0.04707093816213675,76,sensitivity
+USCRN_cv,F2,xgb,90,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.2904,0.041553294963668275,76,sensitivity
+USCRN_cv,F2,xgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.001,0.041553294963668275,76,sensitivity
+USCRN_cv,F2,xgb,90,0.5,0.05,P95,P90,not reached (above P100),0.9202,0.08223602370910181,76,sensitivity
+USCRN_cv,F2,xgb,90,0.5,0.1,not reached (above P100),P95,not reached (above P100),0.2774,0.08223602370910181,76,sensitivity
+USCRN_cv,F2,xgb,95,0.25,0.05,P99,P90,not reached (above P100),0.5648,0.05134730197072804,76,sensitivity
+USCRN_cv,F2,xgb,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0114,0.05134730197072804,76,sensitivity
+USCRN_cv,F2,xgb,95,0.5,0.05,P90,P90,not reached (above P100),0.9742,0.10036297315778503,76,sensitivity
+USCRN_cv,F2,xgb,95,0.5,0.1,P99,P90,not reached (above P100),0.5258,0.10036297315778503,76,sensitivity
+USCRN_cv,F2,xgb,99,0.25,0.05,P99,P90,not reached (above P100),0.5704,0.05199570256550809,76,sensitivity
+USCRN_cv,F2,xgb,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0104,0.05199570256550809,76,sensitivity
+USCRN_cv,F2,xgb,99,0.5,0.05,P90,P90,P99,0.9766,0.1005443851685771,76,sensitivity
+USCRN_cv,F2,xgb,99,0.5,0.1,P99,P90,not reached (above P100),0.5312,0.1005443851685771,76,sensitivity
+USCRN_cv,F2,xgb,100,0.25,0.05,P99,P90,not reached (above P100),0.5664,0.051900376301851264,76,sensitivity
+USCRN_cv,F2,xgb,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0108,0.051900376301851264,76,sensitivity
+USCRN_cv,F2,xgb,100,0.5,0.05,P90,P90,P100,0.9756,0.10047036993722779,76,sensitivity
+USCRN_cv,F2,xgb,100,0.5,0.1,P99,P90,not reached (above P100),0.528,0.10047036993722779,76,sensitivity
+USCRN_cv,F3,hgb,90,0.25,0.05,not reached (above P100),P100,not reached (above P100),0.0832,0.03549472480663427,76,sensitivity
+USCRN_cv,F3,hgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03549472480663427,76,sensitivity
+USCRN_cv,F3,hgb,90,0.5,0.05,P100,P95,not reached (above P100),0.8286,0.06497888314784962,76,sensitivity
+USCRN_cv,F3,hgb,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0184,0.06497888314784962,76,sensitivity
+USCRN_cv,F3,hgb,95,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.4264,0.04775931548393789,76,sensitivity
+USCRN_cv,F3,hgb,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.04775931548393789,76,sensitivity
+USCRN_cv,F3,hgb,95,0.5,0.05,P99,P90,not reached (above P100),0.9746,0.08021296140541208,76,sensitivity
+USCRN_cv,F3,hgb,95,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.1304,0.08021296140541208,76,sensitivity
+USCRN_cv,F3,hgb,99,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.4338,0.048065187644000154,76,sensitivity
+USCRN_cv,F3,hgb,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.048065187644000154,76,sensitivity
+USCRN_cv,F3,hgb,99,0.5,0.05,P99,P90,P100,0.98,0.08382926984808646,76,sensitivity
+USCRN_cv,F3,hgb,99,0.5,0.1,not reached (above P100),P99,not reached (above P100),0.189,0.08382926984808646,76,sensitivity
+USCRN_cv,F3,hgb,100,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.409,0.0472426849254618,76,sensitivity
+USCRN_cv,F3,hgb,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.0472426849254618,76,sensitivity
+USCRN_cv,F3,hgb,100,0.5,0.05,P95,P90,not reached (above P100),0.9726,0.0804475948635581,76,sensitivity
+USCRN_cv,F3,hgb,100,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.1366,0.0804475948635581,76,sensitivity
+USCRN_cv,F3,rf,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.003,0.027947928988166924,76,sensitivity
+USCRN_cv,F3,rf,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.027947928988166924,76,sensitivity
+USCRN_cv,F3,rf,90,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.2596,0.0425232145440016,76,sensitivity
+USCRN_cv,F3,rf,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.0425232145440016,76,sensitivity
+USCRN_cv,F3,rf,95,0.25,0.05,not reached (above P100),P100,not reached (above P100),0.0506,0.034124843976100355,76,sensitivity
+USCRN_cv,F3,rf,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.034124843976100355,76,sensitivity
+USCRN_cv,F3,rf,95,0.5,0.05,P100,P90,not reached (above P100),0.6006,0.05276584958354783,76,sensitivity
+USCRN_cv,F3,rf,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0008,0.05276584958354783,76,sensitivity
+USCRN_cv,F3,rf,99,0.25,0.05,not reached (above P100),P100,not reached (above P100),0.054,0.03426216786529925,76,sensitivity
+USCRN_cv,F3,rf,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03426216786529925,76,sensitivity
+USCRN_cv,F3,rf,99,0.5,0.05,P100,P90,not reached (above P100),0.6244,0.05368003671958471,76,sensitivity
+USCRN_cv,F3,rf,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0006,0.05368003671958471,76,sensitivity
+USCRN_cv,F3,rf,100,0.25,0.05,not reached (above P100),P100,not reached (above P100),0.0408,0.03288930138993542,76,sensitivity
+USCRN_cv,F3,rf,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03288930138993542,76,sensitivity
+USCRN_cv,F3,rf,100,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.5106,0.049755913249879616,76,sensitivity
+USCRN_cv,F3,rf,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0002,0.049755913249879616,76,sensitivity
+USCRN_cv,F3,rf_grid,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0002,0.02622066873577616,76,sensitivity
+USCRN_cv,F3,rf_grid,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.02622066873577616,76,sensitivity
+USCRN_cv,F3,rf_grid,90,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.1682,0.040167912993943275,76,sensitivity
+USCRN_cv,F3,rf_grid,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.040167912993943275,76,sensitivity
+USCRN_cv,F3,rf_grid,95,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0182,0.032233799294734154,76,sensitivity
+USCRN_cv,F3,rf_grid,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.032233799294734154,76,sensitivity
+USCRN_cv,F3,rf_grid,95,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.4748,0.049169588127678146,76,sensitivity
+USCRN_cv,F3,rf_grid,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.049169588127678146,76,sensitivity
+USCRN_cv,F3,rf_grid,99,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0158,0.03198757217216129,76,sensitivity
+USCRN_cv,F3,rf_grid,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03198757217216129,76,sensitivity
+USCRN_cv,F3,rf_grid,99,0.5,0.05,P100,P90,not reached (above P100),0.5192,0.050484345947358684,76,sensitivity
+USCRN_cv,F3,rf_grid,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.050484345947358684,76,sensitivity
+USCRN_cv,F3,rf_grid,100,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0144,0.03099070204845039,76,sensitivity
+USCRN_cv,F3,rf_grid,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03099070204845039,76,sensitivity
+USCRN_cv,F3,rf_grid,100,0.5,0.05,not reached (above P100),P90,not reached (above P100),0.3704,0.046185207506669636,76,sensitivity
+USCRN_cv,F3,rf_grid,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.046185207506669636,76,sensitivity
+USCRN_cv,F3,xgb,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0058,0.025188193537894477,76,sensitivity
+USCRN_cv,F3,xgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.025188193537894477,76,sensitivity
+USCRN_cv,F3,xgb,90,0.5,0.05,P100,P95,not reached (above P100),0.6514,0.05511524581635651,76,sensitivity
+USCRN_cv,F3,xgb,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0008,0.05511524581635651,76,sensitivity
+USCRN_cv,F3,xgb,95,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.0724,0.03222713323111036,76,sensitivity
+USCRN_cv,F3,xgb,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03222713323111036,76,sensitivity
+USCRN_cv,F3,xgb,95,0.5,0.05,P95,P90,not reached (above P100),0.8316,0.06281056208004239,76,sensitivity
+USCRN_cv,F3,xgb,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.014,0.06281056208004239,76,sensitivity
+USCRN_cv,F3,xgb,99,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.069,0.0314643368628945,76,sensitivity
+USCRN_cv,F3,xgb,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.0314643368628945,76,sensitivity
+USCRN_cv,F3,xgb,99,0.5,0.05,P99,P90,not reached (above P100),0.8632,0.06609818524034726,76,sensitivity
+USCRN_cv,F3,xgb,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.022,0.06609818524034726,76,sensitivity
+USCRN_cv,F3,xgb,100,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.062,0.030801745495168772,76,sensitivity
+USCRN_cv,F3,xgb,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.030801745495168772,76,sensitivity
+USCRN_cv,F3,xgb,100,0.5,0.05,P95,P90,not reached (above P100),0.8356,0.06384601577718589,76,sensitivity
+USCRN_cv,F3,xgb,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0172,0.06384601577718589,76,sensitivity
+USCRN_cv,F4,hgb,90,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.1382,0.038726520002566954,76,sensitivity
+USCRN_cv,F4,hgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.038726520002566954,76,sensitivity
+USCRN_cv,F4,hgb,90,0.5,0.05,P100,P95,not reached (above P100),0.6972,0.05656447360494713,76,sensitivity
+USCRN_cv,F4,hgb,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0016,0.05656447360494713,76,sensitivity
+USCRN_cv,F4,hgb,95,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.3668,0.045541230132929135,76,sensitivity
+USCRN_cv,F4,hgb,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.045541230132929135,76,sensitivity
+USCRN_cv,F4,hgb,95,0.5,0.05,P99,P90,not reached (above P100),0.8912,0.06717916174066159,76,sensitivity
+USCRN_cv,F4,hgb,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0224,0.06717916174066159,76,sensitivity
+USCRN_cv,F4,hgb,99,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.3928,0.04630704444155806,76,sensitivity
+USCRN_cv,F4,hgb,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.04630704444155806,76,sensitivity
+USCRN_cv,F4,hgb,99,0.5,0.05,P99,P90,not reached (above P100),0.9082,0.0691149070001763,76,sensitivity
+USCRN_cv,F4,hgb,99,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.0306,0.0691149070001763,76,sensitivity
+USCRN_cv,F4,hgb,100,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.3438,0.04474694980474936,76,sensitivity
+USCRN_cv,F4,hgb,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.04474694980474936,76,sensitivity
+USCRN_cv,F4,hgb,100,0.5,0.05,P99,P90,not reached (above P100),0.8842,0.06720146684100468,76,sensitivity
+USCRN_cv,F4,hgb,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.023,0.06720146684100468,76,sensitivity
+USCRN_cv,F4,rf,90,0.25,0.05,not reached (above P100),P100,not reached (above P100),0.066,0.034105932556219236,76,sensitivity
+USCRN_cv,F4,rf,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.034105932556219236,76,sensitivity
+USCRN_cv,F4,rf,90,0.5,0.05,not reached (above P100),P95,not reached (above P100),0.473,0.049138243377017575,76,sensitivity
+USCRN_cv,F4,rf,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0016,0.049138243377017575,76,sensitivity
+USCRN_cv,F4,rf,95,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.2422,0.04123460099192205,76,sensitivity
+USCRN_cv,F4,rf,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.04123460099192205,76,sensitivity
+USCRN_cv,F4,rf,95,0.5,0.05,P99,P90,not reached (above P100),0.6994,0.0592718724062448,76,sensitivity
+USCRN_cv,F4,rf,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0172,0.0592718724062448,76,sensitivity
+USCRN_cv,F4,rf,99,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.2352,0.04079350381346949,76,sensitivity
+USCRN_cv,F4,rf,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.04079350381346949,76,sensitivity
+USCRN_cv,F4,rf,99,0.5,0.05,P99,P90,not reached (above P100),0.695,0.059071024394902416,76,sensitivity
+USCRN_cv,F4,rf,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0166,0.059071024394902416,76,sensitivity
+USCRN_cv,F4,rf,100,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.1914,0.03884949119578345,76,sensitivity
+USCRN_cv,F4,rf,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03884949119578345,76,sensitivity
+USCRN_cv,F4,rf,100,0.5,0.05,P99,P90,not reached (above P100),0.6374,0.0559619035033517,76,sensitivity
+USCRN_cv,F4,rf,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0094,0.0559619035033517,76,sensitivity
+USCRN_cv,F4,rf_grid,90,0.25,0.05,not reached (above P100),P100,not reached (above P100),0.0358,0.033382574749947096,76,sensitivity
+USCRN_cv,F4,rf_grid,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.033382574749947096,76,sensitivity
+USCRN_cv,F4,rf_grid,90,0.5,0.05,not reached (above P100),P95,not reached (above P100),0.3686,0.04510143827948295,76,sensitivity
+USCRN_cv,F4,rf_grid,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.04510143827948295,76,sensitivity
+USCRN_cv,F4,rf_grid,95,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.161,0.03911294571656305,76,sensitivity
+USCRN_cv,F4,rf_grid,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03911294571656305,76,sensitivity
+USCRN_cv,F4,rf_grid,95,0.5,0.05,P100,P90,not reached (above P100),0.5898,0.05310761913600382,76,sensitivity
+USCRN_cv,F4,rf_grid,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0008,0.05310761913600382,76,sensitivity
+USCRN_cv,F4,rf_grid,99,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.1618,0.03884301772610409,76,sensitivity
+USCRN_cv,F4,rf_grid,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03884301772610409,76,sensitivity
+USCRN_cv,F4,rf_grid,99,0.5,0.05,P100,P90,not reached (above P100),0.5864,0.0529923374892664,76,sensitivity
+USCRN_cv,F4,rf_grid,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.001,0.0529923374892664,76,sensitivity
+USCRN_cv,F4,rf_grid,100,0.25,0.05,not reached (above P100),P95,not reached (above P100),0.131,0.03725157969079251,76,sensitivity
+USCRN_cv,F4,rf_grid,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03725157969079251,76,sensitivity
+USCRN_cv,F4,rf_grid,100,0.5,0.05,P100,P90,not reached (above P100),0.521,0.050460949212074106,76,sensitivity
+USCRN_cv,F4,rf_grid,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0004,0.050460949212074106,76,sensitivity
+USCRN_cv,F4,xgb,90,0.25,0.05,not reached (above P100),P99,not reached (above P100),0.111,0.03597790095521107,76,sensitivity
+USCRN_cv,F4,xgb,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03597790095521107,76,sensitivity
+USCRN_cv,F4,xgb,90,0.5,0.05,P100,P95,not reached (above P100),0.5624,0.0526555592829557,76,sensitivity
+USCRN_cv,F4,xgb,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0066,0.0526555592829557,76,sensitivity
+USCRN_cv,F4,xgb,95,0.25,0.05,not reached (above P100),P90,not reached (above P100),0.2052,0.038974997899277795,76,sensitivity
+USCRN_cv,F4,xgb,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.038974997899277795,76,sensitivity
+USCRN_cv,F4,xgb,95,0.5,0.05,P99,P90,not reached (above P100),0.6796,0.05863869107828943,76,sensitivity
+USCRN_cv,F4,xgb,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0232,0.05863869107828943,76,sensitivity
+USCRN_cv,F4,xgb,99,0.25,0.05,not reached (above P100),P90,not reached (above P100),0.1828,0.037625981280037274,76,sensitivity
+USCRN_cv,F4,xgb,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.037625981280037274,76,sensitivity
+USCRN_cv,F4,xgb,99,0.5,0.05,P99,P90,not reached (above P100),0.7012,0.05972800832695239,76,sensitivity
+USCRN_cv,F4,xgb,99,0.5,0.1,not reached (above P100),P100,not reached (above P100),0.0278,0.05972800832695239,76,sensitivity
+USCRN_cv,F4,xgb,100,0.25,0.05,not reached (above P100),P90,not reached (above P100),0.1566,0.036285263848959706,76,sensitivity
+USCRN_cv,F4,xgb,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.036285263848959706,76,sensitivity
+USCRN_cv,F4,xgb,100,0.5,0.05,P99,P90,not reached (above P100),0.6534,0.0569782677709116,76,sensitivity
+USCRN_cv,F4,xgb,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0206,0.0569782677709116,76,sensitivity
+USCRN_cv,VV,cd,90,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.02335913289896457,76,sensitivity
+USCRN_cv,VV,cd,90,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.02335913289896457,76,sensitivity
+USCRN_cv,VV,cd,90,0.5,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.027141147007697184,76,sensitivity
+USCRN_cv,VV,cd,90,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.027141147007697184,76,sensitivity
+USCRN_cv,VV,cd,95,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.004,0.033866538739559256,76,sensitivity
+USCRN_cv,VV,cd,95,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.033866538739559256,76,sensitivity
+USCRN_cv,VV,cd,95,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.0546,0.03914817165127426,76,sensitivity
+USCRN_cv,VV,cd,95,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03914817165127426,76,sensitivity
+USCRN_cv,VV,cd,99,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0054,0.03441509199895605,76,sensitivity
+USCRN_cv,VV,cd,99,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03441509199895605,76,sensitivity
+USCRN_cv,VV,cd,99,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.0554,0.03930492929672056,76,sensitivity
+USCRN_cv,VV,cd,99,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03930492929672056,76,sensitivity
+USCRN_cv,VV,cd,100,0.25,0.05,not reached (above P100),not reached (above P100),not reached (above P100),0.0078,0.03465077339168915,76,sensitivity
+USCRN_cv,VV,cd,100,0.25,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03465077339168915,76,sensitivity
+USCRN_cv,VV,cd,100,0.5,0.05,not reached (above P100),P99,not reached (above P100),0.0518,0.03906056422047315,76,sensitivity
+USCRN_cv,VV,cd,100,0.5,0.1,not reached (above P100),not reached (above P100),not reached (above P100),0.0,0.03906056422047315,76,sensitivity
